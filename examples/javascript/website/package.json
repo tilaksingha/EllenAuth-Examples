@@ -1,0 +1,9 @@
+{
+  "name": "ellen-auth-js-website-example",
+  "private": true,
+  "version": "1.0.0",
+  "description": "EllenAuth JavaScript website example (zero-dependency Node server + browser page)",
+  "scripts": {
+    "start": "node server.js"
+  }
+}

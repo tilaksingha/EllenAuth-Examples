@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>EllenAuth — Website Example</title>
+<style>
+  body{font-family:system-ui;background:#0b0f14;color:#e6edf3;display:flex;justify-content:center;padding-top:8vh}
+  .card{background:#111826;border:1px solid #263244;border-radius:16px;padding:28px;width:340px}
+  input{width:100%;box-sizing:border-box;margin:6px 0 14px;padding:10px;border-radius:8px;border:1px solid #263244;background:#0b0f14;color:#e6edf3}
+  button{width:100%;padding:11px;border:0;border-radius:8px;background:#2ea043;color:#fff;font-weight:700;cursor:pointer;margin-bottom:8px}
+  #msg{margin-top:12px;text-align:center;font-size:.9rem}
+  #msg.err{color:#ff7b72}#msg.ok{color:#3fb950}
+  a{color:#58a6ff}
+</style>
+</head>
+<body>
+<div class="card">
+  <h2 id="title">Sign in</h2>
+  <form id="f">
+    <input id="u" placeholder="Username" required>
+    <input id="p" type="password" placeholder="Password" required>
+    <input id="k" placeholder="License key (register only)" style="display:none">
+    <button id="btn" type="submit">Login</button>
+  </form>
+  <div><a href="#" id="toggle">No account? Register</a></div>
+  <div id="msg"></div>
+</div>
+<script>
+let mode = 'login';
+const toggle = document.getElementById('toggle');
+toggle.onclick = (e) => {
+  e.preventDefault();
+  mode = mode === 'login' ? 'register' : 'login';
+  document.getElementById('title').textContent = mode === 'login' ? 'Sign in' : 'Create account';
+  document.getElementById('btn').textContent = mode === 'login' ? 'Login' : 'Register';
+  document.getElementById('k').style.display = mode === 'login' ? 'none' : 'block';
+  toggle.textContent = mode === 'login' ? 'No account? Register' : 'Already have an account? Sign in';
+};
+document.getElementById('f').onsubmit = async (e) => {
+  e.preventDefault();
+  const msg = document.getElementById('msg');
+  try {
+    const r = await fetch('/api/' + mode, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ username: u.value, password: p.value, key: k.value })
+    });
+    const d = await r.json();
+    if (d.ok) { msg.textContent = d.message || 'OK'; msg.className = 'ok'; }
+    else { msg.textContent = d.message || 'Authentication failed'; msg.className = 'err'; }
+  } catch { msg.textContent = 'Connection error'; msg.className = 'err'; }
+};
+</script>
+</body>
+</html>

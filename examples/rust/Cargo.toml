@@ -1,0 +1,8 @@
+[package]
+name = "ellen-auth-exe"
+version = "1.0.0"
+edition = "2021"
+
+[dependencies]
+# The one unified SDK library lives in ../../sdk/rust — referenced by path.
+ellen-auth-sdk = { path = "../../sdk/rust" }

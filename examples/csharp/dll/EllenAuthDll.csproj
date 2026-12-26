@@ -1,0 +1,17 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <TargetFramework>net8.0</TargetFramework>
+    <ImplicitUsings>disable</ImplicitUsings>
+    <Nullable>disable</Nullable>
+    <AllowUnsafeBlocks>true</AllowUnsafeBlocks>
+    <!-- Produce a native-style name when published self-contained/single-file;
+         as a plain class library it is consumed by reference from .NET hosts. -->
+    <AssemblyName>EllenAuthDll</AssemblyName>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <Compile Include="..\..\..\sdk\csharp\EllenAuth.cs" Link="EllenAuth.cs" />
+  </ItemGroup>
+
+</Project>
