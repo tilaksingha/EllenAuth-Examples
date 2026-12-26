@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="60" viewBox="0 0 1200 60" preserveAspectRatio="none" aria-hidden="true">
+  <path fill="#ef2b2b" fill-opacity="0.16" d="M0,32 C240,58 480,6 720,26 C960,46 1080,20 1200,30 L1200,60 L0,60 Z">
+    <animate attributeName="d" dur="9s" repeatCount="indefinite"
+      values="M0,32 C240,58 480,6 720,26 C960,46 1080,20 1200,30 L1200,60 L0,60 Z;
+              M0,26 C260,8 500,52 740,30 C980,10 1100,44 1200,24 L1200,60 L0,60 Z;
+              M0,32 C240,58 480,6 720,26 C960,46 1080,20 1200,30 L1200,60 L0,60 Z"/>
+  </path>
+  <path fill="#7c3aed" fill-opacity="0.14" d="M0,42 C300,18 560,54 820,34 C1000,20 1120,38 1200,34 L1200,60 L0,60 Z">
+    <animate attributeName="d" dur="13s" repeatCount="indefinite"
+      values="M0,42 C300,18 560,54 820,34 C1000,20 1120,38 1200,34 L1200,60 L0,60 Z;
+              M0,34 C320,52 580,14 840,40 C1010,52 1130,26 1200,42 L1200,60 L0,60 Z;
+              M0,42 C300,18 560,54 820,34 C1000,20 1120,38 1200,34 L1200,60 L0,60 Z"/>
+  </path>
+</svg>

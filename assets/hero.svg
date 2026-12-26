@@ -1,0 +1,62 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="340" viewBox="0 0 1200 340" role="img" aria-label="EllenAuth — one SDK file per language">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#170309"/>
+      <stop offset="55%" stop-color="#0d0207"/>
+      <stop offset="100%" stop-color="#160a24"/>
+    </linearGradient>
+    <linearGradient id="titleGrad" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#ffffff"/>
+      <stop offset="55%" stop-color="#fecdd3"/>
+      <stop offset="100%" stop-color="#fb7185"/>
+      <animate attributeName="x1" values="0;0.35;0" dur="7s" repeatCount="indefinite"/>
+      <animate attributeName="x2" values="1;0.8;1" dur="7s" repeatCount="indefinite"/>
+    </linearGradient>
+    <radialGradient id="glowRed" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#ef2b2b" stop-opacity="0.55"/>
+      <stop offset="100%" stop-color="#ef2b2b" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="glowViolet" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#7c3aed" stop-opacity="0.45"/>
+      <stop offset="100%" stop-color="#7c3aed" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+
+  <rect width="1200" height="340" fill="url(#bg)"/>
+
+  <!-- drifting ambient orbs -->
+  <circle cx="180" cy="80" r="150" fill="url(#glowRed)">
+    <animate attributeName="cx" values="180;240;180" dur="11s" repeatCount="indefinite"/>
+    <animate attributeName="cy" values="80;120;80" dur="13s" repeatCount="indefinite"/>
+  </circle>
+  <circle cx="1020" cy="260" r="170" fill="url(#glowViolet)">
+    <animate attributeName="cx" values="1020;960;1020" dur="12s" repeatCount="indefinite"/>
+    <animate attributeName="cy" values="260;210;260" dur="10s" repeatCount="indefinite"/>
+  </circle>
+  <circle cx="600" cy="330" r="120" fill="url(#glowRed)" opacity="0.5">
+    <animate attributeName="opacity" values="0.25;0.55;0.25" dur="8s" repeatCount="indefinite"/>
+  </circle>
+
+  <!-- floating sparks -->
+  <g fill="#fecdd3">
+    <circle cx="260" cy="240" r="3"><animate attributeName="cy" values="240;190;240" dur="6s" repeatCount="indefinite"/><animate attributeName="opacity" values="0.2;0.9;0.2" dur="6s" repeatCount="indefinite"/></circle>
+    <circle cx="430" cy="90" r="2.5"><animate attributeName="cy" values="90;140;90" dur="7s" repeatCount="indefinite"/><animate attributeName="opacity" values="0.9;0.2;0.9" dur="7s" repeatCount="indefinite"/></circle>
+    <circle cx="780" cy="110" r="3"><animate attributeName="cy" values="110;70;110" dur="8s" repeatCount="indefinite"/><animate attributeName="opacity" values="0.3;1;0.3" dur="8s" repeatCount="indefinite"/></circle>
+    <circle cx="950" cy="220" r="2.5"><animate attributeName="cy" values="220;170;220" dur="9s" repeatCount="indefinite"/><animate attributeName="opacity" values="1;0.25;1" dur="9s" repeatCount="indefinite"/></circle>
+    <circle cx="600" cy="70" r="2"><animate attributeName="cy" values="70;110;70" dur="7.5s" repeatCount="indefinite"/><animate attributeName="opacity" values="0.4;1;0.4" dur="7.5s" repeatCount="indefinite"/></circle>
+  </g>
+
+  <!-- shield mark -->
+  <g transform="translate(600,118)">
+    <circle r="46" fill="none" stroke="#ef2b2b" stroke-opacity="0.35" stroke-width="1.5">
+      <animate attributeName="r" values="46;54;46" dur="4s" repeatCount="indefinite"/>
+      <animate attributeName="stroke-opacity" values="0.35;0.08;0.35" dur="4s" repeatCount="indefinite"/>
+    </circle>
+    <path d="M0,-34 L26,-24 V4 C26,20 14,30 0,38 C-14,30 -26,20 -26,4 V-24 Z" fill="#ef2b2b"/>
+    <path d="M-11,0 L-3,9 L13,-10" fill="none" stroke="#ffffff" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
+  </g>
+
+  <text x="600" y="212" text-anchor="middle" font-family="Arial,Helvetica,sans-serif" font-size="64" font-weight="800" letter-spacing="-1" fill="url(#titleGrad)">EllenAuth</text>
+  <text x="600" y="250" text-anchor="middle" font-family="Arial,Helvetica,sans-serif" font-size="21" fill="#d4d4d8">One SDK file per language — <tspan fill="#fb7185" font-weight="700">EXE · DLL · APK · Website</tspan></text>
+  <text x="600" y="284" text-anchor="middle" font-family="Arial,Helvetica,sans-serif" font-size="14" letter-spacing="3" fill="#8a8a93">LICENSE KEYS · ACCOUNTS · HWID LOCKING · SESSIONS</text>
+</svg>
