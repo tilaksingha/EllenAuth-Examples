@@ -16,6 +16,7 @@
   <a href="https://auth.ellencloud.app">🌐 Dashboard</a> ·
   <a href="#-sdks-in-this-repo">📦 SDKs</a> ·
   <a href="#-examples-matrix">🎯 Examples</a> ·
+  <a href="#-example-used-project">🧩 Example project</a> ·
   <a href="#-quickstart-60-seconds">🚀 Quickstart</a> ·
   <a href="#-sdk-contract">📜 SDK contract</a>
 </p>
@@ -32,8 +33,30 @@
 | 💬 **Real failure reasons** | No bland “failed”. Every call surfaces the exact server reason — `Invalid username or password`, `HWID mismatch`, `License already used` — plus a stable machine `code`. |
 | ⚡ **Zero/minimal dependencies** | C++ rides built-in WinHTTP on Windows (drop-in header, no curl/JSON). JS is dependency-free. Go is stdlib-only. |
 | 🔒 **Self-made & self-hosted** | Fully independent production stack (API + dashboard) at [auth.ellencloud.app](https://auth.ellencloud.app). |
+| 🗂️ **One repo for everything** | SDKs + per-language examples + a complete example project in a **single clone** — no hunting across a dozen per-language repos (KeyAuth-style), one place to star, file issues, and keep in sync. |
 
 <img src="assets/wave.svg" width="100%" alt="">
+
+---
+
+## 🧩 Example used project
+
+Snippets show one call; this shows a **finished integration**. [`example-project/`](example-project)
+is a small but complete Node.js app (zero dependencies, Node ≥ 18) that uses
+EllenAuth the way a real product does:
+
+- **First-run setup** — paste your app credentials once (`config.json`, gitignored), or pass them as env vars
+- **Register with license key → login → user panel** — username, subscription, level, status, subscription expiry (+ days left / LIFETIME), session expiry, HWID-bound
+- **Session restore** — restart the app and it validates the saved token with `check()` — no password needed
+- **Upgrade, per-user variables, change/forgot password, HWID reset, app stats, log events, logout** — every menu item is a commented 1:1 SDK call
+
+```bash
+cd example-project
+node app.js        # Node ≥ 18 — first run asks for your dashboard credentials
+```
+
+Full walkthrough, file map, and the gotchas it teaches (stable HWID, password/HWID never being retrievable, `expires_at` vs `user_expires_at`):
+**[example-project/README.md](example-project/README.md)** · Code: [`example-project/app.js`](example-project/app.js)
 
 ---
 
@@ -41,7 +64,8 @@
 
 1. 🌐 **Create your app** — sign up at [auth.ellencloud.app](https://auth.ellencloud.app), create an
    **Application**, copy its **name**, **ownerid**, **secret** and **version**.
-2. 📦 **Copy the one SDK file** for your language from [`sdk/`](#-sdks-in-this-repo).
+2. 📦 **Copy the one SDK file** for your language from [`sdk/`](#-sdks-in-this-repo) —
+   or skip snippets entirely and run the complete [`example-project/`](example-project) app.
 3. ✏️ **Paste your credentials** into the example config (search for `paste_secret_here`).
 4. ▶️ **Call `init()` first**, then `login` / `register` / `license` — and when something fails,
    read `response.message` — that’s the exact reason, ready to show your users.
@@ -169,7 +193,10 @@ Exactly **one file per language** (plus the language’s own manifest where unav
 ## 🎯 Examples matrix
 
 Every example covers the same flow — **init → login / register (with license key) / license-only** —
-with the exact failure reason shown. Replace the placeholder credentials, build, run. ✅ = build-verified by us.
+with the exact failure reason shown. Replace the placeholder credentials, build, run.
+✅ = complete, copy-paste-ready example. Spot-verified 2026-12-28: C# EXE builds clean
+(`dotnet build`, 0 errors), Java desktop compiles (with the Gson jar its header documents),
+JS/Python/PHP syntax-checked; C++/Go/Rust/APK need their toolchains (MSVC/MinGW, Go, cargo, Android SDK).
 
 | Language | EXE (console/desktop) | DLL / Library | APK | Website |
 |---|---|---|---|---|
@@ -182,6 +209,10 @@ with the exact failure reason shown. Replace the placeholder credentials, build,
 | Java | [`examples/java/exe`](examples/java/exe) ✅ | JAR + same file | [`examples/java/apk`](examples/java/apk) ✅ | Spring + same file |
 | Rust | [`examples/rust`](examples/rust) ✅ | crate + same `lib.rs` | — | backend + same crate |
 
+> 🧩 **Want the whole flow, not a snippet?** Run the complete
+> [**example-project/**](example-project) app (Node.js): setup → register → login →
+> user panel → session restore → upgrade → variables → logout.
+>
 > 📱 **APK example:** open [`examples/java/apk`](examples/java/apk) in Android Studio → ▶ Run
 > (API 26+), or build the debug APK at `app/build/outputs/apk/debug/app-debug.apk` after a build.
 > HWID is the device `ANDROID_ID`, passed via the SDK’s hwid overloads.
@@ -215,7 +246,9 @@ After every call, the result object tells you exactly what happened:
 | `code` | Stable machine code: `invalid_login` · `username_taken` · `license_used` · `license_not_found` · `hwid_mismatch` · `banned_user` · `expired_user` · `version_mismatch` · `blacklisted` · `rate_limited` · … |
 | `status` | HTTP status (where the platform exposes it) |
 
-Plus `user_data` after login/register/license — `username`, `subscription`, expiry
+Plus `user_data` after login/register/license — `username`, `subscription`, `level`, `status`,
+`user_expires_at` (the **subscription** expiry; `null` = lifetime — note the top-level
+`expires_at` in the same response is the **session token's** expiry), `hwid_bound`
 (field spellings follow each language’s conventions; Java uses `responseMessage` / `responseCode` /
 `responseStatus`, Go/Rust return the full response value alongside the error).
 
@@ -242,6 +275,9 @@ EllenAuth-Examples/
 │   ├── cpp/{exe,dll}/  csharp/{exe,dll,website}/  python/{exe,dll,website}/
 │   ├── javascript/{node,website}/  go/exe/  php/website/
 │   └── java/{exe,apk}/  rust/
+├── example-project/              🧩 complete used project (Node.js app: setup →
+│                                 register → login → user panel → variables →
+│                                 upgrade → logout; see its own README)
 └── assets/                     🎨 hero + wave (this README)
 ```
 
@@ -270,7 +306,8 @@ EllenAuth-Examples/
 ## 🤝 Contributing
 
 Issues and PRs welcome! Keep the contract sacred: **one file per language, same constructor,
-same endpoints, same `response` semantics** — if you touch one SDK, mirror the change in the others.
+same endpoints, same `response` semantics** — if you touch one SDK, mirror the change in the others
+(and in [`example-project/`](example-project), which must keep running against the JS SDK as-is).
 Examples must build as-is (with placeholder credentials) and show the real failure reason.
 
 <div align="center">
@@ -279,7 +316,7 @@ Examples must build as-is (with placeholder credentials) and show the real failu
 
 **Built to be copied.** Grab the one file for your language, paste your credentials, ship it. ⚡
 
-[🌐 Dashboard](https://auth.ellencloud.app) · [📦 SDKs](#-sdks-in-this-repo) · [🎯 Examples](#-examples-matrix) · [📜 License](LICENSE)
+[🌐 Dashboard](https://auth.ellencloud.app) · [📦 SDKs](#-sdks-in-this-repo) · [🎯 Examples](#-examples-matrix) · [🧩 Example project](example-project) · [📜 License](LICENSE)
 
 <img src="assets/wave.svg" width="100%" alt="">
 

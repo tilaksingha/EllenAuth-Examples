@@ -1,0 +1,7 @@
+{
+  "appName": "paste_your_app_name_here",
+  "ownerid": "paste_your_ownerid_here",
+  "secret": "paste_secret_here",
+  "version": "1.0",
+  "apiUrl": "https://auth.ellencloud.app"
+}
