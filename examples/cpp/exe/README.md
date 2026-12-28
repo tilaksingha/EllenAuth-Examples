@@ -8,24 +8,26 @@ EllenAuth API.
 
 ## Build & run
 
-Requirements: Windows, Visual Studio 2022 (or any CMake-supported C++
-compiler), CMake ≥ 3.16. The SDK header uses WinHTTP only — no curl/JSON
-dependencies to install.
+Requirements: Windows, Visual Studio 2022. The SDK header uses WinHTTP
+only — no curl/JSON dependencies to install.
+
+**Fastest — open the solution directly:**
+
+1. Put your credentials in `src/main.cpp` (CONFIG block at the top):
+   `APP_NAME / OWNERID / SECRET / VERSION` from your dashboard Application.
+2. Double-click **`EllenAuthCppExeExample.sln`** (or open it in VS 2022),
+   select **Release | x64**, press **F5**.
+
+Before writing any code, MSBuild can build it headlessly (this is how the
+sln was verified):
 
 ```powershell
-# 1. Put your credentials in src/main.cpp (CONFIG block at the top):
-#    APP_NAME / OWNERID / SECRET / VERSION from your dashboard Application.
-
-# 2. Configure + build
-cmake -B build -G "Visual Studio 17 2022" -A x64
-cmake --build build --config Release
-
-# 3. Run
-.\build\Release\EllenAuthExeExample.exe
+& "C:\Program Files\Microsoft Visual Studio\2022\Community\MSBuild\Current\Bin\MSBuild.exe" `
+  EllenAuthCppExeExample.sln /p:Configuration=Release /p:Platform=x64
+.\build\x64\Release\EllenAuthExeExample.exe
 ```
 
-> Generating a Visual Studio solution instead? The same CMake command
-> creates `build/EllenAuthExeExample.sln` — open and press F5.
+**CMake alternative** (any generator/compiler): `cmake -B build && cmake --build build`.
 
 ## What it demonstrates
 

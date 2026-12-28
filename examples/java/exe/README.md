@@ -1,30 +1,34 @@
 # EllenAuth — Java EXE Example Project
 
-A complete, buildable **Java desktop console application** (plain `javac`,
-no build tool required): `init → login / register / license → user panel →
-session check → variables → upgrade → log → logout`. The same SDK file
-powers the [Android APK example](../apk).
+A complete, buildable **Java desktop console application** in the standard
+Gradle layout: `init → login / register / license → user panel → session
+check → variables → upgrade → log → logout`. The same SDK file powers the
+[Android APK example](../apk).
 
-## Build & run
+## Build & run — open it directly
 
-Requirements: JDK 11+, and the Gson jar on the classpath (the SDK's only
-dependency).
+Requirements: JDK 17 (toolchain in `build.gradle.kts`), Gson from Maven
+Central (declared in the Gradle build).
 
-```powershell
-# 1. Put your credentials in Main.java (CONFIG block at the top):
-#    APP_NAME / OWNERID / SECRET / VERSION from your dashboard Application.
+**IntelliJ IDEA / Android Studio:** open this folder (`java/exe/`) — it
+imports as a Gradle project; run the `Main` main class.
 
-# 2. Get Gson (once):
-#    https://repo1.maven.org/maven2/com/google/code/gson/gson/2.10.1/gson-2.10.1.jar
+**Command line (Gradle installed):**
 
-# 3. Build & run:
-javac -cp gson-2.10.1.jar -d out com/ellenauth/EllenAuth.java Main.java
-java  -cp gson-2.10.1.jar:out Main
+```bash
+gradle run
 ```
 
-Prefer Gradle/Maven? Make `com/ellenauth/EllenAuth.java` a source file of
-your project and add `com.google.code.gson:gson:2.10.1` as a dependency —
-nothing else changes.
+**Command line (plain javac, no Gradle):**
+
+```bash
+# 1. Put your credentials in src/main/java/Main.java (CONFIG block):
+#    APP_NAME / OWNERID / SECRET / VERSION from your dashboard Application.
+# 2. Get Gson once:
+#    https://repo1.maven.org/maven2/com/google/code/gson/gson/2.10.1/gson-2.10.1.jar
+javac -cp gson-2.10.1.jar -d out src/main/java/com/ellenauth/EllenAuth.java src/main/java/Main.java
+java  -cp gson-2.10.1.jar:out Main
+```
 
 ## What it demonstrates
 
@@ -51,12 +55,15 @@ read `auth.responseMessage` / `auth.responseCode` /
 
 ```text
 java/exe/
-├── Main.java                       the app (CONFIG block + menu)
-├── com/ellenauth/EllenAuth.java    vendored SDK copy (mirror of ../../../sdk/java/)
+├── build.gradle.kts            Gradle build (java + application, Gson dep)
+├── settings.gradle.kts
+├── src/main/java/
+│   ├── Main.java               the app (CONFIG block + menu)
+│   └── com/ellenauth/EllenAuth.java   vendored SDK copy (mirror of ../../../sdk/java/)
 └── README.md
 ```
 
-> **Vendored SDK:** `com/ellenauth/EllenAuth.java` mirrors
+> **Vendored SDK:** `src/main/java/com/ellenauth/EllenAuth.java` mirrors
 > [`sdk/java/com/ellenauth/EllenAuth.java`](../../../sdk/java/com/ellenauth/EllenAuth.java).
 > Refresh copies with the repo-root `scripts/sync-vendored-sdk.ps1`.
 

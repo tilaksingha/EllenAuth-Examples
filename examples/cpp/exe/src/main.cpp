@@ -7,11 +7,8 @@
 // in ../include (a copy of ../../../sdk/cpp/EllenAuth.hpp — edit credentials
 // in the CONFIG block below, then build with CMake or Visual Studio).
 //
-// Build (Visual Studio 2022):
-//   cmake -B build -G "Visual Studio 17 2022" -A x64
-//   cmake --build build --config Release
-//   build\Release\EllenAuthExeExample.exe
-// Build (other generators):  cmake -B build && cmake --build build
+// Build: open EllenAuthCppExeExample.sln in Visual Studio 2022 (Release|x64, F5),
+// or build with CMake:  cmake -B build && cmake --build build
 //
 // On failure the real server reason is shown — auth.response.message / .code
 // (e.g. "Invalid username or password" / "invalid_login", "HWID mismatch").

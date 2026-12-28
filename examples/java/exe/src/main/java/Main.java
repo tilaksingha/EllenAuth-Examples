@@ -12,8 +12,9 @@ import java.util.Scanner;
  * (a copy of ../../../sdk/java/com/ellenauth/EllenAuth.java) so the project
  * builds standalone with only the Gson jar on the classpath:
  *
- *   javac -cp gson-2.10.1.jar -d out com/ellenauth/EllenAuth.java Main.java
+ *   javac -cp gson-2.10.1.jar -d out src/main/java/com/ellenauth/EllenAuth.java src/main/java/Main.java
  *   java  -cp gson-2.10.1.jar:out Main
+ * Or open this folder in IntelliJ/Android Studio (Gradle project) and run Main.
  * (Download Gson from https://repo1.maven.org/maven2/com/google/code/gson/gson/2.10.1/gson-2.10.1.jar)
  *
  * On failure the real server reason is shown (responseMessage + responseCode),

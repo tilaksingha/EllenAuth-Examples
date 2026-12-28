@@ -199,8 +199,9 @@ copy + its own build files + its own README): download one folder, build it, run
 EllenAuth equivalent of KeyAuth's per-language example repos, under one roof.
 Replace the placeholder credentials, build, run.
 
-> ✅ = build-verified in our env on **2026-12-28**: C++ EXE + DLL build with CMake + MSVC
-> (DLL host demo runs), all C# projects build clean (`dotnet build`, 0 errors), Java EXE
+> ✅ = build-verified in our env on **2026-12-28**: C++ EXE + DLL solutions build with
+> MSBuild/VS2022 (DLL host demo runs; CMake builds work too), all C# solutions build clean
+> (`dotnet build`, 0 errors), Java EXE
 > compiles and runs (with the documented Gson jar), JS/Python/PHP projects are
 > syntax-checked and smoke-run against the live API (placeholder credentials are correctly
 > rejected with the exact server reason). Go, Rust and the APK project are written against
@@ -284,8 +285,9 @@ EllenAuth-Examples/
 │   │                           each folder builds standalone (vendored SDK
 │   │                           copy + own build files + own README), like
 │   │                           KeyAuth's per-language example repos:
-│   ├── cpp/{exe,dll}/        CMake projects (VS2022); dll = EllenAuthDll + host demo
-│   ├── csharp/{exe,dll,website}/  dotnet; dll = class library + sample host
+│   ├── cpp/{exe,dll}/        ready .sln/.vcxproj (open in VS2022 → F5) + CMakeLists;
+│   │                         dll = EllenAuthDll + host demo in one solution
+│   ├── csharp/{exe,dll,website}/  .sln per project (dotnet); dll = library + sample host
 │   ├── python/{exe,dll,website}/  exe = PyInstaller-ready CLI; dll = library + host
 │   ├── javascript/{node,website}/ zero-dependency Node projects
 │   ├── go/{exe,website}/     go.mod with replace -> ./ellenauth (vendored)

@@ -36,7 +36,7 @@ copy_one sdk/go/EllenAuth.go                    examples/go/website/ellenauth/El
 copy_one sdk/go/go.mod                          examples/go/website/ellenauth/go.mod
 copy_one sdk/php/EllenAuth.php                  examples/php/website/lib/EllenAuth.php
 copy_one sdk/php/EllenAuth.php                  examples/php/cli/EllenAuth.php
-copy_one sdk/java/com/ellenauth/EllenAuth.java  examples/java/exe/com/ellenauth/EllenAuth.java
+copy_one sdk/java/com/ellenauth/EllenAuth.java  examples/java/exe/src/main/java/com/ellenauth/EllenAuth.java
 copy_one sdk/java/com/ellenauth/EllenAuth.java  examples/java/apk/app/src/main/java/com/ellenauth/EllenAuth.java
 copy_one sdk/rust/Cargo.toml                    examples/rust/exe/ellenauth/Cargo.toml
 copy_one sdk/rust/src/lib.rs                    examples/rust/exe/ellenauth/src/lib.rs

@@ -17,13 +17,14 @@ works before integrating it.
 
 Requirements: .NET 8 SDK.
 
-```powershell
-# 1. Put your credentials in sample/Program.cs (CONFIG block).
+1. Put your credentials in `sample/Program.cs` (CONFIG block).
+2. **Open `EllenAuthDll.sln` in Visual Studio 2022** (library + sample host) — or from a terminal:
 
-# 2. Build the library + run the sample host:
+```powershell
+# Build the library + run the sample host:
 dotnet run --project sample/EllenAuthDllSample.csproj
 
-# 3. (Optional) publish the library as a native-style DLL for native hosts:
+# (Optional) publish the library as a native-style DLL for native hosts:
 dotnet publish EllenAuthDll.csproj -c Release -r win-x64 --self-contained
 ```
 

@@ -25,6 +25,8 @@ local.properties
 .vs/
 .idea/
 *.user
+*.suo
+*.sln.docstates
 
 # Secrets — never commit real credentials
 .env

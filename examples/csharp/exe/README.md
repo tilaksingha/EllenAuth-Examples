@@ -8,10 +8,11 @@ check → variables → upgrade → log → forgot password → logout`.
 
 Requirements: .NET 8 SDK. No NuGet packages needed (BCL only).
 
-```powershell
-# 1. Put your credentials in Program.cs (CONFIG block at the top):
-#    AppName / OwnerId / Secret / Version from your dashboard Application.
+1. Put your credentials in `Program.cs` (CONFIG block at the top):
+   `AppName / OwnerId / Secret / Version` from your dashboard Application.
+2. **Open `EllenAuthExe.sln` in Visual Studio 2022 (or VS Code) and press F5** — or from a terminal:
 
+```powershell
 dotnet run
 ```
 

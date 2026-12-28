@@ -10,17 +10,25 @@ works standalone.
 
 ## Build & run
 
-Requirements: Windows, Visual Studio 2022, CMake ≥ 3.16. The SDK header uses
-WinHTTP only — no curl/JSON dependencies.
+Requirements: Windows, Visual Studio 2022. The SDK header uses WinHTTP
+only — no curl/JSON dependencies.
+
+**Fastest — open the solution directly:** double-click
+**`EllenAuthCppDllExample.sln`**, select **Release | x64**, Build.
+It builds both `EllenAuthDll.dll` and the `EllenAuthHostExample.exe` demo
+into `build\x64\Release\`. Put your credentials in `src/host.cpp`
+(CONFIG block), then run the host exe (F5 with the host set as startup
+project, or from a terminal in that folder).
+
+Headless build (how the sln was verified):
 
 ```powershell
-cmake -B build -G "Visual Studio 17 2022" -A x64
-cmake --build build --config Release
-# -> build\Release\EllenAuthDll.dll + EllenAuthHostExample.exe
-
-# Put your credentials in src/host.cpp (CONFIG block), then:
-.\build\Release\EllenAuthHostExample.exe
+& "C:\Program Files\Microsoft Visual Studio\2022\Community\MSBuild\Current\Bin\MSBuild.exe" `
+  EllenAuthCppDllExample.sln /p:Configuration=Release /p:Platform=x64
+.\build\x64\Release\EllenAuthHostExample.exe
 ```
+
+CMake alternative: `cmake -B build -G "Visual Studio 17 2022" -A x64 && cmake --build build --config Release`.
 
 ## Using it from your own host
 

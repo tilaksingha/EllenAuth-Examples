@@ -28,7 +28,7 @@ $map = @(
     @('sdk/go/go.mod',                               'examples/go/website/ellenauth/go.mod'),
     @('sdk/php/EllenAuth.php',                       'examples/php/website/lib/EllenAuth.php'),
     @('sdk/php/EllenAuth.php',                       'examples/php/cli/EllenAuth.php'),
-    @('sdk/java/com/ellenauth/EllenAuth.java',       'examples/java/exe/com/ellenauth/EllenAuth.java'),
+    @('sdk/java/com/ellenauth/EllenAuth.java',       'examples/java/exe/src/main/java/com/ellenauth/EllenAuth.java'),
     @('sdk/java/com/ellenauth/EllenAuth.java',       'examples/java/apk/app/src/main/java/com/ellenauth/EllenAuth.java'),
     @('sdk/rust/Cargo.toml',                         'examples/rust/exe/ellenauth/Cargo.toml'),
     @('sdk/rust/src/lib.rs',                         'examples/rust/exe/ellenauth/src/lib.rs')

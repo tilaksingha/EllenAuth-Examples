@@ -9,13 +9,18 @@ the browser**.
 
 Requirements: .NET 8 SDK.
 
+1. Configure via environment variables (recommended):
+
 ```powershell
-# Configure (environment variables recommended):
 $env:ELLEN_APP_NAME = "MyApp"
 $env:ELLEN_OWNER_ID = "your_ownerid_here"
 $env:ELLEN_SECRET   = "paste_secret_here"
 $env:ELLEN_VERSION  = "1.0"   # optional
+```
 
+2. **Open `EllenAuthWebsite.sln` in Visual Studio 2022** — or from a terminal:
+
+```powershell
 dotnet run
 # -> http://localhost:5000  (sign in, or switch to Register with a license key)
 ```
