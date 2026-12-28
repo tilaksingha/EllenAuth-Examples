@@ -76,6 +76,10 @@ Public Class Form1
     End Function
 
     Private Async Sub InitAsync()
+        If AppName = "MyApp" OrElse OwnerId = "your_ownerid_here" OrElse Secret = "paste_secret_here" Then
+            SetStatus("Placeholder credentials — set AppName / OwnerId / Secret / Version in the CONFIG block (top of Form1.vb) from your EllenCloud dashboard Application, then rebuild (F5).", False)
+            Return
+        End If
         Try
             Await InitSdkAsync()
             SetStatus("Init OK: " & auth.response.message, True)

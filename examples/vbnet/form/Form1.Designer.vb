@@ -55,10 +55,10 @@ Partial Class Form1
         '
         'lblHwid
         '
-        Me.lblHwid.AutoSize = True
+        Me.lblHwid.AutoSize = False
         Me.lblHwid.Location = New Point(20, 52)
         Me.lblHwid.Name = "lblHwid"
-        Me.lblHwid.Size = New Size(165, 15)
+        Me.lblHwid.Size = New Size(420, 15)
         Me.lblHwid.TabIndex = 1
         Me.lblHwid.Text = "HWID (this machine):"
         '

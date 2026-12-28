@@ -61,10 +61,10 @@ namespace EllenAuthForm
             //
             // lblHwid
             //
-            lblHwid.AutoSize = true;
+            lblHwid.AutoSize = false;
             lblHwid.Location = new Point(20, 52);
             lblHwid.Name = "lblHwid";
-            lblHwid.Size = new Size(165, 15);
+            lblHwid.Size = new Size(420, 15);
             lblHwid.TabIndex = 1;
             lblHwid.Text = "HWID (this machine):";
             //

@@ -71,6 +71,11 @@ namespace EllenAuthForm
 
         private async System.Threading.Tasks.Task InitAsync()
         {
+            if (AppName == "MyApp" || OwnerId == "your_ownerid_here" || Secret == "paste_secret_here")
+            {
+                SetStatus("Placeholder credentials — set AppName / OwnerId / Secret / Version in the CONFIG block (top of Form1.cs) from your EllenCloud dashboard Application, then rebuild (F5).", false);
+                return;
+            }
             try { await auth.Init(); SetStatus("Init OK: " + auth.response.message, true); }
             catch (Exception e) { Fail(e); }
         }
