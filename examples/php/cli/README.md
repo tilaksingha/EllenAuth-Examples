@@ -52,8 +52,7 @@ php/cli/
 ```
 
 > **Vendored SDK:** `EllenAuth.php` mirrors
-> [`sdk/php/EllenAuth.php`](../../../sdk/php/EllenAuth.php). Refresh copies
-> with the repo-root `scripts/sync-vendored-sdk.ps1`.
+> [`sdk/php/EllenAuth.php`](../../../sdk/php/EllenAuth.php). Refresh it from `sdk/` whenever the SDK changes.
 
 ## Notes
 

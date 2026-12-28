@@ -58,7 +58,7 @@ java/apk/
 
 > **Vendored SDK:** `app/src/main/java/com/ellenauth/EllenAuth.java` mirrors
 > [`sdk/java/com/ellenauth/EllenAuth.java`](../../../sdk/java/com/ellenauth/EllenAuth.java).
-> Refresh copies with the repo-root `scripts/sync-vendored-sdk.ps1`.
+> Refresh it from `sdk/` whenever the SDK changes.
 >
 > The copy in this project was originally named "APK Live-Test Source 1";
 > it is the same project, renamed to match the other segregated examples.

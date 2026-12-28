@@ -52,8 +52,7 @@ python/dll/
 ```
 
 > **Vendored SDK:** `EllenAuth/` mirrors
-> [`sdk/python/EllenAuth/`](../../../sdk/python/EllenAuth). Refresh copies
-> with the repo-root `scripts/sync-vendored-sdk.ps1`.
+> [`sdk/python/EllenAuth/`](../../../sdk/python/EllenAuth). Refresh it from `sdk/` whenever the SDK changes.
 
 ## Notes
 

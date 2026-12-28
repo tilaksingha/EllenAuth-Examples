@@ -8,6 +8,6 @@
   </PropertyGroup>
 
   <!-- EllenAuth.cs is vendored next to Program.cs (copy of ../../../sdk/csharp/EllenAuth.cs)
-       so this project builds standalone. Refresh with scripts/sync-vendored-sdk.ps1 -->
+       so this project builds standalone. Refresh by copying the updated file from sdk/ -->
 
 </Project>

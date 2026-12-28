@@ -53,8 +53,7 @@ csharp/exe/
 
 > **Vendored SDK:** `EllenAuth.cs` mirrors
 > [`sdk/csharp/EllenAuth.cs`](../../../sdk/csharp/EllenAuth.cs) so this
-> folder builds on its own (`dotnet run` anywhere). Refresh copies with the
-> repo-root `scripts/sync-vendored-sdk.ps1`.
+> folder builds on its own (`dotnet run` anywhere). Refresh it from `sdk/` whenever the SDK changes.
 
 ## Notes
 

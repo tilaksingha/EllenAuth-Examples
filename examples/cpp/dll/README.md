@@ -72,8 +72,7 @@ cpp/dll/
 
 > **Vendored SDK:** `include/EllenAuth.hpp` mirrors
 > [`sdk/cpp/EllenAuth.hpp`](../../../sdk/cpp/EllenAuth.hpp) so this folder
-> builds on its own. Refresh copies with the repo-root
-> `scripts/sync-vendored-sdk.ps1`.
+> builds on its own. Refresh it from `sdk/` whenever the SDK changes.
 
 ## Failure reasons
 

@@ -65,5 +65,5 @@ csharp/dll/
 ```
 
 > **Vendored SDK:** `EllenAuth.cs` mirrors
-> [`sdk/csharp/EllenAuth.cs`](../../../sdk/csharp/EllenAuth.cs). Refresh
-> copies with the repo-root `scripts/sync-vendored-sdk.ps1`.
+> [`sdk/csharp/EllenAuth.cs`](../../../sdk/csharp/EllenAuth.cs). Refresh it
+> from `sdk/` whenever the SDK changes.

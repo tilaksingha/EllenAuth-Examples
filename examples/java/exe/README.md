@@ -65,7 +65,7 @@ java/exe/
 
 > **Vendored SDK:** `src/main/java/com/ellenauth/EllenAuth.java` mirrors
 > [`sdk/java/com/ellenauth/EllenAuth.java`](../../../sdk/java/com/ellenauth/EllenAuth.java).
-> Refresh copies with the repo-root `scripts/sync-vendored-sdk.ps1`.
+> Refresh it from `sdk/` whenever the SDK changes.
 
 ## Notes
 

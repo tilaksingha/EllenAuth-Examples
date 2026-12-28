@@ -16,7 +16,7 @@
   <a href="https://auth.ellencloud.app">🌐 Dashboard</a> ·
   <a href="#-sdks-in-this-repo">📦 SDKs</a> ·
   <a href="#-examples-matrix">🎯 Examples</a> ·
-  <a href="#-example-used-project">🧩 Example project</a> ·
+  <a href="#-console-apps-every-language">🖥️ Console apps</a> ·
   <a href="#-quickstart-60-seconds">🚀 Quickstart</a> ·
   <a href="#-sdk-contract">📜 SDK contract</a>
 </p>
@@ -33,30 +33,9 @@
 | 💬 **Real failure reasons** | No bland “failed”. Every call surfaces the exact server reason — `Invalid username or password`, `HWID mismatch`, `License already used` — plus a stable machine `code`. |
 | ⚡ **Zero/minimal dependencies** | C++ rides built-in WinHTTP on Windows (drop-in header, no curl/JSON). JS is dependency-free. Go is stdlib-only. |
 | 🔒 **Self-made & self-hosted** | Fully independent production stack (API + dashboard) at [auth.ellencloud.app](https://auth.ellencloud.app). |
-| 🗂️ **One repo for everything** | SDKs + per-language examples + a complete example project in a **single clone** — no hunting across a dozen per-language repos (KeyAuth-style), one place to star, file issues, and keep in sync. |
+| 🗂️ **One repo for everything** | SDKs + segregated per-language/type projects (console, DLL, APK, website) in a **single clone** — no hunting across a dozen per-language repos (KeyAuth-style), one place to star, file issues, and keep in sync. |
 
 <img src="assets/wave.svg" width="100%" alt="">
-
----
-
-## 🧩 Example used project
-
-Snippets show one call; this shows a **finished integration**. [`example-project/`](example-project)
-is a small but complete Node.js app (zero dependencies, Node ≥ 18) that uses
-EllenAuth the way a real product does:
-
-- **First-run setup** — paste your app credentials once (`config.json`, gitignored), or pass them as env vars
-- **Register with license key → login → user panel** — username, subscription, level, status, subscription expiry (+ days left / LIFETIME), session expiry, HWID-bound
-- **Session restore** — restart the app and it validates the saved token with `check()` — no password needed
-- **Upgrade, per-user variables, change/forgot password, HWID reset, app stats, log events, logout** — every menu item is a commented 1:1 SDK call
-
-```bash
-cd example-project
-node app.js        # Node ≥ 18 — first run asks for your dashboard credentials
-```
-
-Full walkthrough, file map, and the gotchas it teaches (stable HWID, password/HWID never being retrievable, `expires_at` vs `user_expires_at`):
-**[example-project/README.md](example-project/README.md)** · Code: [`example-project/app.js`](example-project/app.js)
 
 ---
 
@@ -65,7 +44,7 @@ Full walkthrough, file map, and the gotchas it teaches (stable HWID, password/HW
 1. 🌐 **Create your app** — sign up at [auth.ellencloud.app](https://auth.ellencloud.app), create an
    **Application**, copy its **name**, **ownerid**, **secret** and **version**.
 2. 📦 **Copy the one SDK file** for your language from [`sdk/`](#-sdks-in-this-repo) —
-   or skip snippets entirely and run the complete [`example-project/`](example-project) app.
+   or open a ready project under [`examples/`](#-examples-matrix) and build it as-is.
 3. ✏️ **Paste your credentials** into the example config (search for `paste_secret_here`).
 4. ▶️ **Call `init()` first**, then `login` / `register` / `license` — and when something fails,
    read `response.message` — that’s the exact reason, ready to show your users.
@@ -190,6 +169,32 @@ Exactly **one file per language** (plus the language’s own manifest where unav
 
 ---
 
+## 🖥️ Console apps (every language)
+
+Every supported language has a **console app** — a full menu-driven CLI
+project (init → login/register/license → user panel → check → variables →
+upgrade/log → logout, via argv mode too where it makes sense). All are
+segregated, buildable folders under [`examples/`](examples):
+
+| Language | Console project | Open / build / run |
+|---|---|---|
+| C++ | [`examples/cpp/exe`](examples/cpp/exe) | Open `EllenAuthCppExeExample.sln` in VS2022 → F5 · or `cmake -B build && cmake --build build` |
+| C# | [`examples/csharp/exe`](examples/csharp/exe) | Open `EllenAuthExe.sln` → F5 · or `dotnet run` |
+| Python | [`examples/python/exe`](examples/python/exe) | `pip install -r requirements.txt` · `python main.py` |
+| JavaScript | [`examples/javascript/node`](examples/javascript/node) | `node cli.js` (Node ≥ 18, zero deps) |
+| Go | [`examples/go/exe`](examples/go/exe) | `go run .` |
+| PHP | [`examples/php/cli`](examples/php/cli) | `php cli.php` |
+| Java | [`examples/java/exe`](examples/java/exe) | Open folder in IntelliJ/Android Studio → run `Main` · or `gradle run` · or the documented `javac` line |
+| Rust | [`examples/rust/exe`](examples/rust/exe) | `cargo run` |
+
+Fill in the `CONFIG` block at the top of each project's entry file with
+your dashboard credentials first. DLL, APK and website variants of the
+same flows are in the [examples matrix](#-examples-matrix) below — a
+console app is the right choice for CLIs, bots, admin tools and native
+desktop/loader-style apps in every language.
+
+---
+
 ## 🎯 Examples matrix
 
 Every project covers the same flow — **init → login / register (with license key) / license-only →
@@ -219,10 +224,6 @@ Replace the placeholder credentials, build, run.
 | Java | [`examples/java/exe`](examples/java/exe) ✅ | JAR + same file | [`examples/java/apk`](examples/java/apk) full Gradle app | Spring + same file |
 | Rust | [`examples/rust/exe`](examples/rust/exe) | crate + same `lib.rs` | — | backend + same crate |
 
-> 🧩 **Want the whole flow, not a snippet?** Run the complete
-> [**example-project/**](example-project) app (Node.js): setup → register → login →
-> user panel → session restore → upgrade → variables → logout.
->
 > 📱 **APK example:** open [`examples/java/apk`](examples/java/apk) in Android Studio → ▶ Run
 > (API 26+), or build the debug APK at `app/build/outputs/apk/debug/app-debug.apk` after a build.
 > HWID is the device `ANDROID_ID`, passed via the SDK’s hwid overloads.
@@ -294,11 +295,6 @@ EllenAuth-Examples/
 │   ├── php/{cli,website}/    CLI menu app + framework-free website
 │   ├── java/{exe,apk}/       javac+Gson console · full Gradle Android app
 │   └── rust/exe/             Cargo app + vendored ellenauth crate (path dep)
-├── scripts/
-│   └── sync-vendored-sdk.ps1(.sh)  refresh all vendored SDK copies from sdk/
-├── example-project/              🧩 complete used project (Node.js app: setup →
-│                                 register → login → user panel → variables →
-│                                 upgrade → logout; see its own README)
 └── assets/                     🎨 hero + wave (this README)
 ```
 
@@ -329,8 +325,8 @@ EllenAuth-Examples/
 Issues and PRs welcome! Keep the contract sacred: **one file per language, same constructor,
 same endpoints, same `response` semantics** — if you touch one SDK, mirror the change in the others.
 Example projects vendor a copy of their SDK (so each folder builds standalone, KeyAuth-repo style):
-after changing anything under `sdk/`, run `scripts/sync-vendored-sdk.ps1` (or `.sh`) to refresh all
-20 vendored copies, and keep [`example-project/`](example-project) running against the JS SDK as-is.
+after changing anything under `sdk/`, copy the updated SDK file over each project's vendored copy
+(they must stay identical to `sdk/`).
 Examples must build as-is (with placeholder credentials) and show the real failure reason.
 
 <div align="center">
@@ -339,7 +335,7 @@ Examples must build as-is (with placeholder credentials) and show the real failu
 
 **Built to be copied.** Grab the one file for your language, paste your credentials, ship it. ⚡
 
-[🌐 Dashboard](https://auth.ellencloud.app) · [📦 SDKs](#-sdks-in-this-repo) · [🎯 Examples](#-examples-matrix) · [🧩 Example project](example-project) · [📜 License](LICENSE)
+[🌐 Dashboard](https://auth.ellencloud.app) · [📦 SDKs](#-sdks-in-this-repo) · [🎯 Examples](#-examples-matrix) · [🖥️ Console apps](#-console-apps-every-language) · [📜 License](LICENSE)
 
 <img src="assets/wave.svg" width="100%" alt="">
 

@@ -53,4 +53,4 @@ javascript/website/
 
 > **Vendored SDK:** `EllenAuth.js` mirrors
 > [`sdk/javascript/EllenAuth.js`](../../../sdk/javascript/EllenAuth.js).
-> Refresh copies with the repo-root `scripts/sync-vendored-sdk.ps1`.
+> Refresh it from `sdk/` whenever the SDK changes.

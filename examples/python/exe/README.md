@@ -57,8 +57,7 @@ python/exe/
 
 > **Vendored SDK:** `EllenAuth/` mirrors
 > [`sdk/python/EllenAuth/`](../../../sdk/python/EllenAuth) so this folder
-> runs on its own. Refresh copies with the repo-root
-> `scripts/sync-vendored-sdk.ps1`.
+> runs on its own. Refresh it from `sdk/` whenever the SDK changes.
 
 ## Notes
 

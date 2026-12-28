@@ -11,6 +11,6 @@
   </PropertyGroup>
 
   <!-- EllenAuth.cs is vendored in this folder (copy of ../../../sdk/csharp/EllenAuth.cs)
-       and compiled by the default glob — refresh with scripts/sync-vendored-sdk.ps1 -->
+       and compiled by the default glob — refresh by copying the updated file from sdk/ -->
 
 </Project>

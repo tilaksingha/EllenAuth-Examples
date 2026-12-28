@@ -59,8 +59,7 @@ cpp/exe/
 
 > **Vendored SDK:** `include/EllenAuth.hpp` is a copy of
 > [`sdk/cpp/EllenAuth.hpp`](../../../sdk/cpp/EllenAuth.hpp) so this folder
-> builds on its own. When the SDK changes, refresh the copy (the repo root
-> `scripts/sync-vendored-sdk.ps1` does all projects at once).
+> builds on its own. When the SDK changes, copy the updated file over from `sdk/`.
 
 ## Notes
 

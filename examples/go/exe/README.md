@@ -54,5 +54,5 @@ go/exe/
 ```
 
 > **Vendored SDK:** `ellenauth/` mirrors
-> [`sdk/go/`](../../../sdk/go) so this folder builds on its own. Refresh
-> copies with the repo-root `scripts/sync-vendored-sdk.ps1`.
+> [`sdk/go/`](../../../sdk/go) so this folder builds on its own. Refresh it
+> from `sdk/` whenever the SDK changes.

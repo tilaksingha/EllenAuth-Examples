@@ -47,7 +47,7 @@ javascript/node/
 
 > **Vendored SDK:** `EllenAuth.js` mirrors
 > [`sdk/javascript/EllenAuth.js`](../../../sdk/javascript/EllenAuth.js).
-> Refresh copies with the repo-root `scripts/sync-vendored-sdk.ps1`.
+> Refresh it from `sdk/` whenever the SDK changes.
 
 ## Notes
 
@@ -57,5 +57,6 @@ javascript/node/
   Real apps derive it from a machine/install id or a stored cookie value.
 - **User info is a login-time snapshot:** `check()` only confirms the session
   is alive. Subscription/expiry refresh at the next login.
-- For the polished, session-persisting version of this flow see
-  [`../../../example-project/`](../../../example-project).
+- **Staying logged in:** persist `auth.sessionToken` plus the login
+  `info` object (e.g. in a local JSON file), restore them on startup, and
+  call `auth.check()` — that is the whole pattern real apps use.

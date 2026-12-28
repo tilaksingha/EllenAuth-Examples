@@ -52,7 +52,7 @@ rust/exe/
 
 > **Vendored SDK:** `ellenauth/` mirrors
 > [`sdk/rust/`](../../../sdk/rust) so this folder builds on its own.
-> Refresh copies with the repo-root `scripts/sync-vendored-sdk.ps1`.
+> Refresh it from `sdk/` whenever the SDK changes.
 > Using the SDK in your own crate is the same one line:
 > `ellen-auth-sdk = { path = "ellenauth" }` (or point it at a clone of
 > `sdk/rust/`).
