@@ -204,29 +204,57 @@ copy + its own build files + its own README): download one folder, build it, run
 EllenAuth equivalent of KeyAuth's per-language example repos, under one roof.
 Replace the placeholder credentials, build, run.
 
-> ✅ = build-verified in our env on **2026-12-28**: C++ EXE + DLL solutions build with
-> MSBuild/VS2022 (DLL host demo runs; CMake builds work too), all C# solutions build clean
-> (`dotnet build`, 0 errors), Java EXE
-> compiles and runs (with the documented Gson jar), JS/Python/PHP projects are
-> syntax-checked and smoke-run against the live API (placeholder credentials are correctly
-> rejected with the exact server reason). Go, Rust and the APK project are written against
-> the same SDKs but were **not compiled in that env** (no Go/Rust toolchain or Android SDK
-> there) — build them with `go build` / `cargo run` / Android Studio respectively.
+> ✅ = build-verified in our env on **2026-12-28**: C++ solutions build for **x64 and Win32**
+> with MSBuild/VS2022 (DLL host demo runs; CMake works too), all C# solutions (console,
+> Form, WPF, DLL+sample, website, VB.NET form) build clean (`dotnet build`, 0 errors),
+> Java EXE compiles and runs (documented Gson jar), TypeScript project passes `tsc`,
+> Vue passes `vite build` (+ API server smoke), React passes `next build` (all routes),
+> JS/Python/PHP projects are syntax-checked and smoke-run against the live API.
+> Go, Rust, the APK and Unity projects are written against the same SDKs but were
+> **not compiled in that env** (no Go/Rust toolchain, Android SDK, or Unity editor
+> there) — build them with `go build` / `cargo run` / Android Studio / Unity Hub.
 
-| Language | EXE (console/desktop) | DLL / Library | APK | Website |
-|---|---|---|---|---|
-| C++ | [`examples/cpp/exe`](examples/cpp/exe) ✅ CMake + VS | [`examples/cpp/dll`](examples/cpp/dll) ✅ DLL + host demo | via NDK + same header | — |
-| C# | [`examples/csharp/exe`](examples/csharp/exe) ✅ | [`examples/csharp/dll`](examples/csharp/dll) ✅ library + sample host | MAUI/Xamarin + same file | [`examples/csharp/website`](examples/csharp/website) ✅ |
-| Python | [`examples/python/exe`](examples/python/exe) ✅ | [`examples/python/dll`](examples/python/dll) ✅ library + host | Kivy/BeeWare + same package | [`examples/python/website`](examples/python/website) ✅ |
-| JavaScript | [`examples/javascript/node`](examples/javascript/node) ✅ | — | Cordova/WebView + same file | [`examples/javascript/website`](examples/javascript/website) ✅ |
-| Go | [`examples/go/exe`](examples/go/exe) | — | — | [`examples/go/website`](examples/go/website) stdlib server |
-| PHP | [`examples/php/cli`](examples/php/cli) ✅ | — | — | [`examples/php/website`](examples/php/website) ✅ |
-| Java | [`examples/java/exe`](examples/java/exe) ✅ | JAR + same file | [`examples/java/apk`](examples/java/apk) full Gradle app | Spring + same file |
-| Rust | [`examples/rust/exe`](examples/rust/exe) | crate + same `lib.rs` | — | backend + same crate |
+| Language | Console | GUI (Form / WPF / Unity) | DLL / Library | APK / Game | Website / Frontend |
+|---|---|---|---|---|---|
+| C++ | [`cpp/exe`](examples/cpp/exe) ✅ .sln x64+Win32 | — | [`cpp/dll`](examples/cpp/dll) ✅ .sln x64+Win32 + host | via NDK + same header | — |
+| C# | [`csharp/exe`](examples/csharp/exe) ✅ | [`form`](examples/csharp/form) ✅ · [`wpf`](examples/csharp/wpf) ✅ | [`dll`](examples/csharp/dll) ✅ library + sample | MAUI/Xamarin + same file | [`website`](examples/csharp/website) ✅ |
+| VB.NET | — | [`vbnet/form`](examples/vbnet/form) ✅ | via vendored C# lib | — | — |
+| Python | [`python/exe`](examples/python/exe) ✅ | — | [`dll`](examples/python/dll) ✅ library + host | Kivy/BeeWare + same package | [`website`](examples/python/website) ✅ |
+| JavaScript | [`node`](examples/javascript/node) ✅ | — | — | Cordova/WebView + same file | [`website`](examples/javascript/website) ✅ · [`react`](examples/javascript/react) ✅ Next.js · [`vue`](examples/javascript/vue) ✅ Vite |
+| TypeScript | [`typescript`](examples/javascript/typescript) ✅ | — | — | — | same SDK, typed (pair with React/Vue TS apps) |
+| Go | [`go/exe`](examples/go/exe) | — | — | — | [`go/website`](examples/go/website) stdlib server |
+| PHP | [`php/cli`](examples/php/cli) ✅ | — | — | — | [`php/website`](examples/php/website) ✅ |
+| Java | [`java/exe`](examples/java/exe) ✅ | — | JAR + same file | [`java/apk`](examples/java/apk) full Gradle app | Spring + same file |
+| Rust | [`rust/exe`](examples/rust/exe) | — | crate + same `lib.rs` | — | backend + same crate |
+| Unity (C#) | — | [`csharp/unity`](examples/csharp/unity) project | — | Unity Android/iOS build from same scripts | — |
 
 > 📱 **APK example:** open [`examples/java/apk`](examples/java/apk) in Android Studio → ▶ Run
 > (API 26+), or build the debug APK at `app/build/outputs/apk/debug/app-debug.apk` after a build.
 > HWID is the device `ANDROID_ID`, passed via the SDK’s hwid overloads.
+
+### 🧭 KeyAuth example repos → EllenAuth equivalents
+
+KeyAuth ships one repo per example (their org profile lists them all under
+“Client SDKs”); the same app types live here as segregated folders:
+
+| KeyAuth repo | EllenAuth equivalent |
+|---|---|
+| `KeyAuth-CPP-Example` (`x64/` + `x86/`) | [`cpp/exe`](examples/cpp/exe) + [`cpp/dll`](examples/cpp/dll) — one `.sln` each, **x64 and Win32** platforms in the same solution |
+| `KeyAuth-CSHARP-Example` (`Console/` + `Form/`) | [`csharp/exe`](examples/csharp/exe) (console) + [`csharp/form`](examples/csharp/form) (WinForms) |
+| `KeyAuth-WPF-Example` | [`csharp/wpf`](examples/csharp/wpf) |
+| `KeyAuth-VB-Example` | [`vbnet/form`](examples/vbnet/form) |
+| `KeyAuth-Python-Example` | [`python/exe`](examples/python/exe) + [`python/dll`](examples/python/dll) + [`python/website`](examples/python/website) |
+| `KeyAuth-JavaScript-Example` (`javascript/` + `typescript/`) | [`javascript/node`](examples/javascript/node) + [`javascript/typescript`](examples/javascript/typescript) (+ [`website`](examples/javascript/website)) |
+| `KeyAuth-React-Example` (Next.js) | [`javascript/react`](examples/javascript/react) (Next.js App Router) |
+| `KeyAuth-Vue-Example` (Vite + Vue) | [`javascript/vue`](examples/javascript/vue) (Vite + Vue 3) |
+| `KeyAuth-Unity-Example` | [`csharp/unity`](examples/csharp/unity) (Unity project + manager/UI scripts) |
+| `KeyAuth-PHP-Example` | [`php/website`](examples/php/website) + [`php/cli`](examples/php/cli) |
+| `KeyAuth-Go-Example` | [`go/exe`](examples/go/exe) + [`go/website`](examples/go/website) |
+| `KeyAuth-Rust-Example` / `keyauth-rust-lib` | [`rust/exe`](examples/rust/exe) (app + vendored `ellenauth` crate) |
+| `KeyAuth-JAVA-API` (archive org) | [`java/exe`](examples/java/exe) + [`java/apk`](examples/java/apk) |
+| `Protected-Examples` (C++ DLL) · `keyauth-cpp-library-*` | [`cpp/dll`](examples/cpp/dll) (C-ABI library + host) |
+| `KeyAuth-Discord-Bot` · `KeyAuth-Telegram-Bot` · `KeyAuth-SellerAPI-*` · `KeyAuth-Custom-Customer-Panel` | Bot/seller-management APIs, not app-auth SDKs — out of scope for this repo (no equivalent needed) |
+| Lua / Ruby / Perl examples (third-party) | No EllenAuth SDKs for those languages — not mirrored |
 
 <img src="assets/wave.svg" width="100%" alt="">
 
@@ -286,14 +314,18 @@ EllenAuth-Examples/
 │   │                           each folder builds standalone (vendored SDK
 │   │                           copy + own build files + own README), like
 │   │                           KeyAuth's per-language example repos:
-│   ├── cpp/{exe,dll}/        ready .sln/.vcxproj (open in VS2022 → F5) + CMakeLists;
+│   ├── cpp/{exe,dll}/        ready .sln/.vcxproj x64+Win32 (VS2022 → F5) + CMakeLists;
 │   │                         dll = EllenAuthDll + host demo in one solution
-│   ├── csharp/{exe,dll,website}/  .sln per project (dotnet); dll = library + sample host
+│   ├── csharp/{exe,form,wpf,dll,website,unity}/  .sln per project (dotnet);
+│   │                         form/wpf = GUI apps, dll = library + sample host,
+│   │                         unity = Unity project (Assets/EllenAuth scripts)
+│   ├── vbnet/form/           VB.NET WinForms app + vendored C# lib/ project
 │   ├── python/{exe,dll,website}/  exe = PyInstaller-ready CLI; dll = library + host
-│   ├── javascript/{node,website}/ zero-dependency Node projects
+│   ├── javascript/{node,typescript,website,react,vue}/  Node CLI · TS CLI ·
+│   │                         plain website · Next.js React · Vite Vue (+proxy servers)
 │   ├── go/{exe,website}/     go.mod with replace -> ./ellenauth (vendored)
 │   ├── php/{cli,website}/    CLI menu app + framework-free website
-│   ├── java/{exe,apk}/       javac+Gson console · full Gradle Android app
+│   ├── java/{exe,apk}/       Gradle-layout console · full Gradle Android app
 │   └── rust/exe/             Cargo app + vendored ellenauth crate (path dep)
 └── assets/                     🎨 hero + wave (this README)
 ```
@@ -303,7 +335,7 @@ EllenAuth-Examples/
 ## 🔒 Security notes
 
 - 🔐 **Never ship your app secret in a browser or public client.** The website examples here keep
-  the secret **server-side** (Node / ASP.NET / Flask / PHP proxy the calls) — follow that pattern.
+  the secret **server-side** (Node / ASP.NET / Flask / PHP / Next.js route handlers proxy the calls) — follow that pattern.
 - 🖥️ Desktop/DLL/APK examples embed the secret in the app binary, like every licensing SDK does.
   Treat it as your app credential; rotate it in the dashboard if it ever leaks.
 - 🚫 **Never commit real secrets** to a repo — examples here use placeholders on purpose.

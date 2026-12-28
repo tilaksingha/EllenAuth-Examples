@@ -1,0 +1,62 @@
+body {
+  font-family: system-ui;
+  background: #0b0f14;
+  color: #e6edf3;
+  display: flex;
+  justify-content: center;
+  padding-top: 8vh;
+  margin: 0;
+}
+.card {
+  background: #111826;
+  border: 1px solid #263244;
+  border-radius: 16px;
+  padding: 28px;
+  width: 340px;
+}
+.card input {
+  width: 100%;
+  box-sizing: border-box;
+  margin: 6px 0 14px;
+  padding: 10px;
+  border-radius: 8px;
+  border: 1px solid #263244;
+  background: #0b0f14;
+  color: #e6edf3;
+}
+.card button {
+  width: 100%;
+  padding: 11px;
+  border: 0;
+  border-radius: 8px;
+  background: #2ea043;
+  color: #fff;
+  font-weight: 700;
+  cursor: pointer;
+  margin-bottom: 8px;
+}
+.card button.secondary {
+  background: #1f6feb;
+}
+#msg {
+  margin-top: 12px;
+  text-align: center;
+  font-size: 0.9rem;
+}
+#msg.err {
+  color: #ff7b72;
+}
+#msg.ok {
+  color: #3fb950;
+}
+.mode-link {
+  color: #58a6ff;
+  cursor: pointer;
+  text-decoration: underline;
+}
+.panel {
+  margin-top: 16px;
+  border: 1px solid #263244;
+  border-radius: 10px;
+  padding: 12px;
+}

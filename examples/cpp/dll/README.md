@@ -14,7 +14,8 @@ Requirements: Windows, Visual Studio 2022. The SDK header uses WinHTTP
 only — no curl/JSON dependencies.
 
 **Fastest — open the solution directly:** double-click
-**`EllenAuthCppDllExample.sln`**, select **Release | x64**, Build.
+**`EllenAuthCppDllExample.sln`**, select **Release | x64** (or **Release |
+Win32** for x86 — one solution, both platforms), Build.
 It builds both `EllenAuthDll.dll` and the `EllenAuthHostExample.exe` demo
 into `build\x64\Release\`. Put your credentials in `src/host.cpp`
 (CONFIG block), then run the host exe (F5 with the host set as startup

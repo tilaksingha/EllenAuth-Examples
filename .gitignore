@@ -19,6 +19,7 @@ __pycache__/
 
 # Node
 node_modules/
+.next/
 
 # Android / IDE (machine-local)
 local.properties

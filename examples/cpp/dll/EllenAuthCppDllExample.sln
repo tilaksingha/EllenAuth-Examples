@@ -2,24 +2,34 @@ Microsoft Visual Studio Solution File, Format Version 12.00
 # Visual Studio Version 17
 VisualStudioVersion = 17.0.31903.59
 MinimumVisualStudioVersion = 10.0.40219.1
-Project("{8BC9CEB8-8B4A-11D0-8D11-00A0C91BC942}") = "EllenAuthDll", "EllenAuthDll.vcxproj", "{FEA5F047-E740-4558-8626-5FE2462C5C6F}"
+Project("{8BC9CEB8-8B4A-11D0-8D11-00A0C91BC942}") = "EllenAuthDll", "EllenAuthDll.vcxproj", "{927198F6-0F14-4E81-91BB-2D540EFE3267}"
 EndProject
-Project("{8BC9CEB8-8B4A-11D0-8D11-00A0C91BC942}") = "EllenAuthHostExample", "EllenAuthHostExample.vcxproj", "{E3E218B2-8A33-46CA-B045-A9A415DB71B1}"
+Project("{8BC9CEB8-8B4A-11D0-8D11-00A0C91BC942}") = "EllenAuthHostExample", "EllenAuthHostExample.vcxproj", "{A52BAD8E-AA80-4E4C-9815-D06A9CFD9525}"
 EndProject
 Global
 	GlobalSection(SolutionConfigurationPlatforms) = preSolution
 		Debug|x64 = Debug|x64
+		Debug|Win32 = Debug|Win32
 		Release|x64 = Release|x64
+		Release|Win32 = Release|Win32
 	EndGlobalSection
 	GlobalSection(ProjectConfigurationPlatforms) = postSolution
-		{FEA5F047-E740-4558-8626-5FE2462C5C6F}.Debug|x64.ActiveCfg = Debug|x64
-		{FEA5F047-E740-4558-8626-5FE2462C5C6F}.Debug|x64.Build.0 = Debug|x64
-		{FEA5F047-E740-4558-8626-5FE2462C5C6F}.Release|x64.ActiveCfg = Release|x64
-		{FEA5F047-E740-4558-8626-5FE2462C5C6F}.Release|x64.Build.0 = Release|x64
-		{E3E218B2-8A33-46CA-B045-A9A415DB71B1}.Debug|x64.ActiveCfg = Debug|x64
-		{E3E218B2-8A33-46CA-B045-A9A415DB71B1}.Debug|x64.Build.0 = Debug|x64
-		{E3E218B2-8A33-46CA-B045-A9A415DB71B1}.Release|x64.ActiveCfg = Release|x64
-		{E3E218B2-8A33-46CA-B045-A9A415DB71B1}.Release|x64.Build.0 = Release|x64
+		{927198F6-0F14-4E81-91BB-2D540EFE3267}.Debug|x64.ActiveCfg = Debug|x64
+		{927198F6-0F14-4E81-91BB-2D540EFE3267}.Debug|x64.Build.0 = Debug|x64
+		{927198F6-0F14-4E81-91BB-2D540EFE3267}.Debug|Win32.ActiveCfg = Debug|Win32
+		{927198F6-0F14-4E81-91BB-2D540EFE3267}.Debug|Win32.Build.0 = Debug|Win32
+		{927198F6-0F14-4E81-91BB-2D540EFE3267}.Release|x64.ActiveCfg = Release|x64
+		{927198F6-0F14-4E81-91BB-2D540EFE3267}.Release|x64.Build.0 = Release|x64
+		{927198F6-0F14-4E81-91BB-2D540EFE3267}.Release|Win32.ActiveCfg = Release|Win32
+		{927198F6-0F14-4E81-91BB-2D540EFE3267}.Release|Win32.Build.0 = Release|Win32
+		{A52BAD8E-AA80-4E4C-9815-D06A9CFD9525}.Debug|x64.ActiveCfg = Debug|x64
+		{A52BAD8E-AA80-4E4C-9815-D06A9CFD9525}.Debug|x64.Build.0 = Debug|x64
+		{A52BAD8E-AA80-4E4C-9815-D06A9CFD9525}.Debug|Win32.ActiveCfg = Debug|Win32
+		{A52BAD8E-AA80-4E4C-9815-D06A9CFD9525}.Debug|Win32.Build.0 = Debug|Win32
+		{A52BAD8E-AA80-4E4C-9815-D06A9CFD9525}.Release|x64.ActiveCfg = Release|x64
+		{A52BAD8E-AA80-4E4C-9815-D06A9CFD9525}.Release|x64.Build.0 = Release|x64
+		{A52BAD8E-AA80-4E4C-9815-D06A9CFD9525}.Release|Win32.ActiveCfg = Release|Win32
+		{A52BAD8E-AA80-4E4C-9815-D06A9CFD9525}.Release|Win32.Build.0 = Release|Win32
 	EndGlobalSection
 	GlobalSection(SolutionProperties) = preSolution
 		HideSolutionNode = FALSE

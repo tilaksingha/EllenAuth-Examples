@@ -16,7 +16,9 @@ only — no curl/JSON dependencies to install.
 1. Put your credentials in `src/main.cpp` (CONFIG block at the top):
    `APP_NAME / OWNERID / SECRET / VERSION` from your dashboard Application.
 2. Double-click **`EllenAuthCppExeExample.sln`** (or open it in VS 2022),
-   select **Release | x64**, press **F5**.
+   select **Release | x64** (or **Release | Win32** for the x86 build — one
+solution carries both platforms, like KeyAuth's separate x86/x64 folders),
+press **F5**.
 
 Before writing any code, MSBuild can build it headlessly (this is how the
 sln was verified):
