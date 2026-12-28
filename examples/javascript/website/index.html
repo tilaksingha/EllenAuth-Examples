@@ -24,6 +24,11 @@
   </form>
   <div><a href="#" id="toggle">No account? Register</a></div>
   <div id="msg"></div>
+  <div id="panel" style="display:none;margin-top:16px;border:1px solid #263244;border-radius:10px;padding:12px">
+    <b>Signed in</b>
+    <div id="who"></div>
+    <div id="subs"></div>
+  </div>
 </div>
 <script>
 let mode = 'login';
@@ -46,7 +51,15 @@ document.getElementById('f').onsubmit = async (e) => {
       body: JSON.stringify({ username: u.value, password: p.value, key: k.value })
     });
     const d = await r.json();
-    if (d.ok) { msg.textContent = d.message || 'OK'; msg.className = 'ok'; }
+    if (d.ok) {
+      msg.textContent = d.message || 'OK'; msg.className = 'ok';
+      document.getElementById('panel').style.display = 'block';
+      document.getElementById('who').textContent = 'User: ' + ((d.user && d.user.username) || u.value);
+      const s = d.user || {};
+      document.getElementById('subs').textContent =
+        'Subscription: ' + (s.subscription || '-') + ' · level ' + (s.level ?? '-') +
+        ' · expiry: ' + (s.user_expires_at || 'lifetime');
+    }
     else { msg.textContent = d.message || 'Authentication failed'; msg.className = 'err'; }
   } catch { msg.textContent = 'Connection error'; msg.className = 'err'; }
 };

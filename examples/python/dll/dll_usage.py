@@ -15,6 +15,13 @@ Or pure Python host:
   dll_usage.configure(...)
   dll_usage.authenticate("ELLEN-XXXX-...")
 """
+import os as _os
+import sys as _sys
+
+# Vendored SDK lives in ./EllenAuth next to this file (copy of
+# ../../../sdk/python/EllenAuth) so the project works standalone.
+_sys.path.insert(0, _os.path.dirname(_os.path.abspath(__file__)))
+
 from EllenAuth import EllenAuth, EllenAuthError
 
 # Config (host should call configure() at runtime instead of hard-coding)

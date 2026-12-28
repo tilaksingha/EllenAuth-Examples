@@ -1,0 +1,12 @@
+[package]
+name = "ellen-auth-sdk"
+version = "1.0.0"
+edition = "2021"
+
+[lib]
+name = "ellen_auth_sdk"
+path = "src/lib.rs"
+
+[dependencies]
+reqwest = { version = "0.12", features = ["blocking", "json"] }
+serde_json = "1.0"

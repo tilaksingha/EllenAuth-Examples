@@ -8,7 +8,7 @@
 const http = require("http");
 const fs = require("fs");
 const path = require("path");
-const { EllenAuth } = require("../../../sdk/javascript/EllenAuth.js");
+const { EllenAuth } = require("./EllenAuth.js"); // vendored copy (mirror of ../../../sdk/javascript/EllenAuth.js)
 
 const auth = new EllenAuth(
   process.env.ELLEN_APP_NAME || "MyApp",
@@ -38,6 +38,15 @@ function result(ok, err) {
     message: auth.response.message || (err ? err.message : ""),
     code: auth.response.code || "",
     status: auth.response.status || 0,
+    // User info from the login response — safe to show (no password/HWID secret).
+    user: auth.response.info ? {
+      username: auth.response.info.username || "",
+      subscription: auth.response.info.subscription || "",
+      level: auth.response.info.level ?? 0,
+      status: auth.response.info.status || "",
+      user_expires_at: auth.response.info.user_expires_at || null,
+      ip: auth.response.info.ip || "",
+    } : null,
   };
 }
 

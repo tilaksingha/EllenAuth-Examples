@@ -1,0 +1,10 @@
+[package]
+name = "ellen-auth-exe"
+version = "1.0.0"
+edition = "2021"
+
+[dependencies]
+# The SDK is vendored in ./ellenauth (copy of ../../../sdk/rust) so this
+# project builds standalone. Refresh with scripts/sync-vendored-sdk.ps1.
+ellen-auth-sdk = { path = "ellenauth" }
+serde_json = "1.0"

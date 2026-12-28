@@ -7,9 +7,7 @@
     <Nullable>disable</Nullable>
   </PropertyGroup>
 
-  <ItemGroup>
-    <!-- The one unified SDK file (linked, not copied) -->
-    <Compile Include="..\..\..\sdk\csharp\EllenAuth.cs" Link="EllenAuth.cs" />
-  </ItemGroup>
+  <!-- EllenAuth.cs is vendored next to Program.cs (copy of ../../../sdk/csharp/EllenAuth.cs)
+       so this project builds standalone. Refresh with scripts/sync-vendored-sdk.ps1 -->
 
 </Project>

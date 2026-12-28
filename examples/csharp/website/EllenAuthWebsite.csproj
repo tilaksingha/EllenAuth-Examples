@@ -6,8 +6,7 @@
     <Nullable>disable</Nullable>
   </PropertyGroup>
 
-  <ItemGroup>
-    <Compile Include="..\..\..\sdk\csharp\EllenAuth.cs" Link="EllenAuth.cs" />
-  </ItemGroup>
+  <!-- EllenAuth.cs is vendored in this folder (copy of ../../../sdk/csharp/EllenAuth.cs)
+       and compiled by the default glob — refresh with scripts/sync-vendored-sdk.ps1 -->
 
 </Project>

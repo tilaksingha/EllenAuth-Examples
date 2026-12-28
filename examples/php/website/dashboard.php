@@ -5,6 +5,8 @@ if (empty($_SESSION['logged_in'])) {
     exit;
 }
 $user = htmlspecialchars($_SESSION['Username'] ?? 'user');
+$sub = htmlspecialchars($_SESSION['Subscription'] ?? 'default');
+$exp = !empty($_SESSION['UserExpiresAt']) ? htmlspecialchars($_SESSION['UserExpiresAt']) : 'lifetime (no expiry)';
 ?>
 <!doctype html>
 <html lang="en">
@@ -12,6 +14,7 @@ $user = htmlspecialchars($_SESSION['Username'] ?? 'user');
 <body style="font-family:system-ui">
 <h2>Welcome, <?= $user ?></h2>
 <p>Authenticated with EllenAuth.</p>
+<p>Subscription: <?= $sub ?> &middot; expiry: <?= $exp ?></p>
 <a href="logout.php">Log out</a>
 </body>
 </html>

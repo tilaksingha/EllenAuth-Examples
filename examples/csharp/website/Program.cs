@@ -28,6 +28,14 @@ object Result(bool ok, EllenAuth auth, Exception ex = null) => new Dictionary<st
     ["message"] = auth.response?.message ?? ex?.Message ?? "",
     ["code"] = auth.response?.code ?? "",
     ["status"] = auth.response?.status ?? 0,
+    // User info from the login response — safe to show (no password/HWID secret).
+    ["user"] = new Dictionary<string, object>
+    {
+        ["username"] = auth.user_data?.username ?? "",
+        ["ip"] = auth.user_data?.ip ?? "",
+        ["subscriptions"] = (auth.user_data?.subscriptions ?? new System.Collections.Generic.List<EllenAuth.SubscriptionInfo>())
+            .ConvertAll(s => new Dictionary<string, object> { ["subscription"] = s.subscription, ["expiry"] = s.expiry }),
+    },
 };
 
 web.MapPost("/api/login", async (HttpRequest req) =>

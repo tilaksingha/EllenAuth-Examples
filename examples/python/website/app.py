@@ -13,7 +13,9 @@ Configure via environment (or edit the defaults below):
 import os
 import sys
 
-sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "..", "..", "sdk", "python"))
+# Vendored SDK lives in ./EllenAuth next to this file (copy of
+# ../../../sdk/python/EllenAuth) so the project runs standalone.
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 
 from flask import Flask, jsonify, redirect, request, session, url_for
 
@@ -113,6 +115,7 @@ def api_login():
         return jsonify(_result(False, e))
     session["logged_in"] = True
     session["Username"] = _auth.user_data.username
+    session["subscription"] = _auth.user_data.subscription
     session["expiry"] = _auth.user_data.expires
     return jsonify(_result(True))
 
@@ -133,6 +136,7 @@ def api_register():
         return jsonify(_result(False, e))
     session["logged_in"] = True
     session["Username"] = _auth.user_data.username
+    session["subscription"] = _auth.user_data.subscription
     session["expiry"] = _auth.user_data.expires
     return jsonify(_result(True))
 
@@ -142,8 +146,12 @@ def dashboard():
     if not session.get("logged_in"):
         return redirect(url_for("home"))
     user = session.get("Username", "user")
+    sub = session.get("subscription", "default")
+    expiry = session.get("expiry") or "lifetime (no expiry)"
     return (f"<!doctype html><title>Dashboard</title><body style=\"font-family:system-ui\">"
-            f"<h2>Welcome, {user}</h2><p>Authenticated with EllenAuth.</p>"
+            f"<h2>Welcome, {user}</h2>"
+            f"<p>Authenticated with EllenAuth.</p>"
+            f"<p>Subscription: {sub} &middot; expiry: {expiry}</p>"
             f"<a href=\"/logout\">Log out</a></body>")
 
 

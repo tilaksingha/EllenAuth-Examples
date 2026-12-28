@@ -4,5 +4,6 @@ go 1.21
 
 require ellen-auth-sdk v0.0.0
 
-// The one unified SDK file lives in ../../sdk/go — referenced by path, not copied.
-replace ellen-auth-sdk => ../../../sdk/go
+// The SDK is vendored in ./ellenauth (copy of ../../../sdk/go) so this
+// project builds standalone. Refresh with scripts/sync-vendored-sdk.ps1.
+replace ellen-auth-sdk => ./ellenauth

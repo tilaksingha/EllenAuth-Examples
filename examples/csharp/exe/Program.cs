@@ -1,64 +1,146 @@
-// EllenAuth — C# EXE example (console app)
-// Replace the credentials below with your app's from the EllenAuth dashboard.
+// ============================================================================
+// EllenAuth — C# EXE example (full console project)
+// ----------------------------------------------------------------------------
+// A complete, buildable console app: init -> login / register / license ->
+// user panel -> session check -> variables -> upgrade -> log -> logout.
+// The SDK is vendored in EllenAuth.cs next to this file (a copy of
+// ../../../sdk/csharp/EllenAuth.cs) so the project builds standalone.
+//
 // Build & run:  dotnet run
 // On failure the real server reason is shown — auth.response.message / .code
-// (e.g. "Invalid username or password" / "invalid_login").
+// (e.g. "Invalid username or password" / "invalid_login", "HWID mismatch").
+// ============================================================================
 using System;
+using System.Threading.Tasks;
 using EllenAuthSDK;
 
 class Program
 {
-    static void Main()
+    // ---- CONFIG: replace with your app's values from the dashboard ----------
+    const string AppName = "MyApp";
+    const string OwnerId = "your_ownerid_here";
+    const string Secret  = "paste_secret_here";
+    const string Version = "1.0";
+    const string ApiUrl  = "https://auth.ellencloud.app";
+    // --------------------------------------------------------------------------
+
+    static EllenAuth auth;
+    static string hwid;
+    static bool loggedIn;
+
+    static string Ask(string label)
     {
-        var auth = new EllenAuth(
-            "MyApp",               // App name
-            "your_ownerid_here",   // Owner ID
-            "paste_secret_here",   // App secret
-            "1.0",                 // App version
-            "https://auth.ellencloud.app");
+        Console.Write(label);
+        return Console.ReadLine()?.Trim() ?? "";
+    }
+
+    static void Report(string action, Exception e = null)
+    {
+        if (e == null)
+            Console.WriteLine($"{action} OK: {auth.response.message}");
+        else
+            Console.WriteLine($"{action} failed: {auth.response.message ?? e.Message} (code={auth.response.code}, HTTP {auth.response.status})");
+    }
+
+    static void ShowUserPanel()
+    {
+        Console.WriteLine("\n--- User panel ------------------------------------------------");
+        Console.WriteLine($"Username     : {auth.user_data.username}");
+        Console.WriteLine($"IP (at login): {auth.user_data.ip}");
+        Console.WriteLine($"HWID         : {hwid}");
+        foreach (var s in auth.user_data.subscriptions)
+            Console.WriteLine($"Subscription : {s.subscription} (expiry={s.expiry}, timeleft={s.timeleft})");
+        Console.WriteLine("----------------------------------------------------------------\n");
+    }
+
+    static async Task Main()
+    {
+        hwid = EllenAuth.GetHWID();
+        auth = new EllenAuth(AppName, OwnerId, Secret, Version, ApiUrl);
 
         try
         {
-            auth.init();
-            Console.WriteLine($"Init OK: {auth.response.message}");
+            await auth.Init();
+            Report("Init");
         }
         catch (Exception e)
         {
-            Console.WriteLine($"Init failed: {auth.response.message ?? e.Message} (code={auth.response.code})");
+            Report("Init", e);
+            Console.WriteLine("Check the CONFIG values at the top of Program.cs, then re-run.");
             return;
         }
 
-        Console.Write("Login [1], Register [2], License only [3]? ");
-        string choice = Console.ReadLine()?.Trim();
+        while (true)
+        {
+            Console.WriteLine((loggedIn ? "(logged in) " : "(not logged in) ") +
+                "[1] Login  [2] Register  [3] License only  [4] Check session  [5] My info  " +
+                "[6] Variables  [7] Upgrade  [8] Log event  [9] Forgot password  [10] Online users  [11] Logout  [0] Exit");
+            string choice = Ask("Choice: ");
 
-        try
-        {
-            if (choice == "2")
+            try
             {
-                Console.Write("Username: "); string user = Console.ReadLine();
-                Console.Write("Password: "); string pass = Console.ReadLine();
-                Console.Write("License key: "); string key = Console.ReadLine();
-                auth.register(user, pass, key);
-                Console.WriteLine($"Registered: {auth.response.message}");
+                switch (choice)
+                {
+                    case "1":
+                        await auth.Login(Ask("Username: "), Ask("Password: "), hwid);
+                        loggedIn = true; Report("Login"); ShowUserPanel();
+                        break;
+                    case "2":
+                        await auth.Register(Ask("Username: "), Ask("Password: "), Ask("License key: "), hwid);
+                        loggedIn = true; Report("Register"); ShowUserPanel();
+                        break;
+                    case "3":
+                        await auth.License(Ask("License key: "), hwid);
+                        loggedIn = true; Report("License"); ShowUserPanel();
+                        break;
+                    case "4":
+                        if (await auth.Validate()) Console.WriteLine("Session valid (check OK).\n");
+                        else { loggedIn = false; Console.WriteLine($"Session invalid: {auth.response.message}\n"); }
+                        break;
+                    case "5":
+                        if (loggedIn) ShowUserPanel();
+                        else Console.WriteLine("(log in first — user info arrives with the login response)\n");
+                        break;
+                    case "6":
+                        string mode = Ask("Get [1] or Set [2]? ");
+                        string name = Ask("Variable name [settings]: ");
+                        if (string.IsNullOrEmpty(name)) name = "settings";
+                        if (mode == "2") { await auth.setvar(name, Ask("Value: ")); Report($"setvar {name}"); }
+                        else Console.WriteLine($"{name} = {await auth.getvar(name)}\n");
+                        break;
+                    case "7":
+                        await auth.upgrade(Ask("Username: "), Ask("New license key: "));
+                        Report("Upgrade");
+                        Console.WriteLine("(log in again to see the new subscription/expiry)\n");
+                        break;
+                    case "8":
+                        await auth.log(Ask("Log message: "));
+                        Report("Log");
+                        break;
+                    case "9":
+                        await auth.forgot(Ask("Username: "), Ask("Email: "));
+                        Report("Forgot password (check your inbox)");
+                        break;
+                    case "10":
+                        var online = await auth.fetchOnline();
+                        Console.WriteLine($"Online users: {online.Count}");
+                        foreach (var u in online) Console.WriteLine($"  credential={u.credential} hwid={u.hwid} ip={u.ip}");
+                        Console.WriteLine();
+                        break;
+                    case "11":
+                        await auth.logout();
+                        loggedIn = false; Report("Logout");
+                        break;
+                    case "0": return;
+                    case "": break;
+                    default: Console.WriteLine("Unknown choice.\n"); break;
+                }
             }
-            else if (choice == "3")
+            catch (Exception e)
             {
-                Console.Write("License key: "); string key = Console.ReadLine();
-                auth.license(key);
-                Console.WriteLine($"License OK: {auth.response.message}");
+                Report("Action", e);
+                Console.WriteLine();
             }
-            else
-            {
-                Console.Write("Username: "); string user = Console.ReadLine();
-                Console.Write("Password: "); string pass = Console.ReadLine();
-                auth.login(user, pass);
-                Console.WriteLine($"Login OK: {auth.response.message} (user={auth.user_data.username})");
-            }
-            Console.WriteLine("Access granted — run your protected code here.");
-        }
-        catch (Exception e)
-        {
-            Console.WriteLine($"Failed: {auth.response.message ?? e.Message} (code={auth.response.code}, HTTP {auth.response.status})");
         }
     }
 }

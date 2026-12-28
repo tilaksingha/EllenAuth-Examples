@@ -192,22 +192,31 @@ Exactly **one file per language** (plus the language’s own manifest where unav
 
 ## 🎯 Examples matrix
 
-Every example covers the same flow — **init → login / register (with license key) / license-only** —
-with the exact failure reason shown. Replace the placeholder credentials, build, run.
-✅ = complete, copy-paste-ready example. Spot-verified 2026-12-28: C# EXE builds clean
-(`dotnet build`, 0 errors), Java desktop compiles (with the Gson jar its header documents),
-JS/Python/PHP syntax-checked; C++/Go/Rust/APK need their toolchains (MSVC/MinGW, Go, cargo, Android SDK).
+Every project covers the same flow — **init → login / register (with license key) / license-only →
+user panel → session check → variables / upgrade / log** (as far as that language's SDK reaches) —
+with the exact failure reason shown. Each folder is **segregated and self-contained** (vendored SDK
+copy + its own build files + its own README): download one folder, build it, run it — the
+EllenAuth equivalent of KeyAuth's per-language example repos, under one roof.
+Replace the placeholder credentials, build, run.
+
+> ✅ = build-verified in our env on **2026-12-28**: C++ EXE + DLL build with CMake + MSVC
+> (DLL host demo runs), all C# projects build clean (`dotnet build`, 0 errors), Java EXE
+> compiles and runs (with the documented Gson jar), JS/Python/PHP projects are
+> syntax-checked and smoke-run against the live API (placeholder credentials are correctly
+> rejected with the exact server reason). Go, Rust and the APK project are written against
+> the same SDKs but were **not compiled in that env** (no Go/Rust toolchain or Android SDK
+> there) — build them with `go build` / `cargo run` / Android Studio respectively.
 
 | Language | EXE (console/desktop) | DLL / Library | APK | Website |
 |---|---|---|---|---|
-| C++ | [`examples/cpp/exe`](examples/cpp/exe) ✅ | [`examples/cpp/dll`](examples/cpp/dll) ✅ | via NDK + same header | — |
-| C# | [`examples/csharp/exe`](examples/csharp/exe) ✅ | [`examples/csharp/dll`](examples/csharp/dll) ✅ | MAUI/Xamarin + same file | [`examples/csharp/website`](examples/csharp/website) ✅ |
-| Python | [`examples/python/exe`](examples/python/exe) ✅ | [`examples/python/dll`](examples/python/dll) ✅ | Kivy/BeeWare + same package | [`examples/python/website`](examples/python/website) ✅ |
+| C++ | [`examples/cpp/exe`](examples/cpp/exe) ✅ CMake + VS | [`examples/cpp/dll`](examples/cpp/dll) ✅ DLL + host demo | via NDK + same header | — |
+| C# | [`examples/csharp/exe`](examples/csharp/exe) ✅ | [`examples/csharp/dll`](examples/csharp/dll) ✅ library + sample host | MAUI/Xamarin + same file | [`examples/csharp/website`](examples/csharp/website) ✅ |
+| Python | [`examples/python/exe`](examples/python/exe) ✅ | [`examples/python/dll`](examples/python/dll) ✅ library + host | Kivy/BeeWare + same package | [`examples/python/website`](examples/python/website) ✅ |
 | JavaScript | [`examples/javascript/node`](examples/javascript/node) ✅ | — | Cordova/WebView + same file | [`examples/javascript/website`](examples/javascript/website) ✅ |
-| Go | [`examples/go/exe`](examples/go/exe) ✅ | — | — | backend + same SDK |
-| PHP | CLI + same file | — | — | [`examples/php/website`](examples/php/website) ✅ |
-| Java | [`examples/java/exe`](examples/java/exe) ✅ | JAR + same file | [`examples/java/apk`](examples/java/apk) ✅ | Spring + same file |
-| Rust | [`examples/rust`](examples/rust) ✅ | crate + same `lib.rs` | — | backend + same crate |
+| Go | [`examples/go/exe`](examples/go/exe) | — | — | [`examples/go/website`](examples/go/website) stdlib server |
+| PHP | [`examples/php/cli`](examples/php/cli) ✅ | — | — | [`examples/php/website`](examples/php/website) ✅ |
+| Java | [`examples/java/exe`](examples/java/exe) ✅ | JAR + same file | [`examples/java/apk`](examples/java/apk) full Gradle app | Spring + same file |
+| Rust | [`examples/rust/exe`](examples/rust/exe) | crate + same `lib.rs` | — | backend + same crate |
 
 > 🧩 **Want the whole flow, not a snippet?** Run the complete
 > [**example-project/**](example-project) app (Node.js): setup → register → login →
@@ -271,10 +280,20 @@ EllenAuth-Examples/
 │   ├── php/        EllenAuth.php
 │   ├── python/     EllenAuth/__init__.py
 │   └── rust/       Cargo.toml + src/lib.rs
-├── examples/                   🎯 runnable examples per language × target
-│   ├── cpp/{exe,dll}/  csharp/{exe,dll,website}/  python/{exe,dll,website}/
-│   ├── javascript/{node,website}/  go/exe/  php/website/
-│   └── java/{exe,apk}/  rust/
+├── examples/                   🎯 segregated full projects per language × target —
+│   │                           each folder builds standalone (vendored SDK
+│   │                           copy + own build files + own README), like
+│   │                           KeyAuth's per-language example repos:
+│   ├── cpp/{exe,dll}/        CMake projects (VS2022); dll = EllenAuthDll + host demo
+│   ├── csharp/{exe,dll,website}/  dotnet; dll = class library + sample host
+│   ├── python/{exe,dll,website}/  exe = PyInstaller-ready CLI; dll = library + host
+│   ├── javascript/{node,website}/ zero-dependency Node projects
+│   ├── go/{exe,website}/     go.mod with replace -> ./ellenauth (vendored)
+│   ├── php/{cli,website}/    CLI menu app + framework-free website
+│   ├── java/{exe,apk}/       javac+Gson console · full Gradle Android app
+│   └── rust/exe/             Cargo app + vendored ellenauth crate (path dep)
+├── scripts/
+│   └── sync-vendored-sdk.ps1(.sh)  refresh all vendored SDK copies from sdk/
 ├── example-project/              🧩 complete used project (Node.js app: setup →
 │                                 register → login → user panel → variables →
 │                                 upgrade → logout; see its own README)
@@ -306,8 +325,10 @@ EllenAuth-Examples/
 ## 🤝 Contributing
 
 Issues and PRs welcome! Keep the contract sacred: **one file per language, same constructor,
-same endpoints, same `response` semantics** — if you touch one SDK, mirror the change in the others
-(and in [`example-project/`](example-project), which must keep running against the JS SDK as-is).
+same endpoints, same `response` semantics** — if you touch one SDK, mirror the change in the others.
+Example projects vendor a copy of their SDK (so each folder builds standalone, KeyAuth-repo style):
+after changing anything under `sdk/`, run `scripts/sync-vendored-sdk.ps1` (or `.sh`) to refresh all
+20 vendored copies, and keep [`example-project/`](example-project) running against the JS SDK as-is.
 Examples must build as-is (with placeholder credentials) and show the real failure reason.
 
 <div align="center">

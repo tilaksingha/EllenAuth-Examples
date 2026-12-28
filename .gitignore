@@ -30,3 +30,9 @@ local.properties
 .env
 .env.*
 !.env.example
+
+# Example-app local state (created on first run)
+.hwid
+session.json
+config.json
+!config.example.json

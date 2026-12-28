@@ -22,6 +22,8 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
             $auth->login($username, $password); // auto-login after register
             $_SESSION['logged_in'] = true;
             $_SESSION['Username'] = $auth->response['info']['username'] ?? $username;
+            $_SESSION['Subscription'] = $auth->response['info']['subscription'] ?? 'default';
+            $_SESSION['UserExpiresAt'] = $auth->response['info']['user_expires_at'] ?? null;
             header('Location: dashboard.php');
             exit;
         } catch (Exception $e) {

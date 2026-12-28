@@ -12,6 +12,7 @@ import android.widget.LinearLayout;
 import android.widget.TextView;
 
 import com.ellenauth.EllenAuth;
+import com.google.gson.JsonObject;
 
 import java.util.concurrent.ExecutorService;
 import java.util.concurrent.Executors;
@@ -39,7 +40,7 @@ public class MainActivity extends Activity {
 
     private EditText userEntry, passEntry, keyEntry;
     private TextView statusView, hwidView;
-    private Button loginBtn, registerBtn;
+    private Button loginBtn, registerBtn, licenseBtn;
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
@@ -90,6 +91,11 @@ public class MainActivity extends Activity {
         registerBtn.setOnClickListener(v -> onRegister());
         root.addView(registerBtn);
 
+        licenseBtn = new Button(this);
+        licenseBtn.setText("LICENSE ONLY");
+        licenseBtn.setOnClickListener(v -> onLicense());
+        root.addView(licenseBtn);
+
         setContentView(root);
         setBusy(true);
 
@@ -123,10 +129,10 @@ public class MainActivity extends Activity {
         bg.execute(() -> {
             try {
                 ensureInit();
-                auth.login(user, pass, hwid);
+                JsonObject r = auth.login(user, pass, hwid);
                 runOnUiThread(() -> {
                     setBusy(false);
-                    showOk("Login successful — " + auth.responseMessage);
+                    showOk("Login successful — " + auth.responseMessage + infoLine(r));
                 });
             } catch (Exception e) {
                 runOnUiThread(() -> {
@@ -154,10 +160,10 @@ public class MainActivity extends Activity {
                 String registeredMsg = auth.responseMessage;
                 // Auto-login (same flow as the other live-test sources).
                 try {
-                    auth.login(user, pass, hwid);
+                    JsonObject r = auth.login(user, pass, hwid);
                     runOnUiThread(() -> {
                         setBusy(false);
-                        showOk("Registered! Login successful — " + auth.responseMessage);
+                        showOk("Registered! Login successful — " + auth.responseMessage + infoLine(r));
                     });
                 } catch (Exception e2) {
                     runOnUiThread(() -> {
@@ -172,6 +178,51 @@ public class MainActivity extends Activity {
                 });
             }
         });
+    }
+
+    private void onLicense() {
+        String key = keyEntry.getText().toString().trim();
+        if (key.isEmpty()) {
+            showErr("Enter a license key (License Key field above)");
+            return;
+        }
+        setBusy(true);
+        showInfo("Contacting EllenAuth…");
+        bg.execute(() -> {
+            try {
+                ensureInit();
+                JsonObject r = auth.license(key, hwid);
+                runOnUiThread(() -> {
+                    setBusy(false);
+                    showOk("License OK — " + auth.responseMessage + infoLine(r));
+                });
+            } catch (Exception e) {
+                runOnUiThread(() -> {
+                    setBusy(false);
+                    showErr(reason(e));
+                });
+            }
+        });
+    }
+
+    /** Subscription + expiry from the login/register/license `info` object, for display. */
+    private String infoLine(JsonObject r) {
+        try {
+            if (r == null || !r.has("info") || !r.get("info").isJsonObject()) return "";
+            JsonObject info = r.getAsJsonObject("info");
+            String sub = info.has("subscription") && info.get("subscription").isJsonPrimitive()
+                    ? info.get("subscription").getAsString() : "";
+            String exp = "";
+            if (info.has("user_expires_at") && info.get("user_expires_at").isJsonPrimitive())
+                exp = info.get("user_expires_at").getAsString();
+            else if (info.has("expires_at") && info.get("expires_at").isJsonPrimitive())
+                exp = info.get("expires_at").getAsString();
+            if (sub.isEmpty() && exp.isEmpty()) return "";
+            return "\nSubscription: " + (sub.isEmpty() ? "-" : sub)
+                    + " · expiry: " + (exp.isEmpty() ? "lifetime" : exp);
+        } catch (Exception e) {
+            return "";
+        }
     }
 
     private void ensureInit() throws Exception {
@@ -194,6 +245,7 @@ public class MainActivity extends Activity {
     private void setBusy(boolean busy) {
         loginBtn.setEnabled(!busy);
         registerBtn.setEnabled(!busy);
+        licenseBtn.setEnabled(!busy);
     }
 
     private void showInfo(String msg) {

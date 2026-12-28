@@ -8,7 +8,9 @@ define('ELLEN_SECRET', getenv('ELLEN_SECRET') ?: 'paste_secret_here');
 define('ELLEN_VERSION', '1.0');
 define('ELLEN_API_URL', 'https://auth.ellencloud.app');
 
-require_once __DIR__ . '/../../../sdk/php/EllenAuth.php';
+// Vendored SDK copy in ./lib (mirror of ../../../sdk/php/EllenAuth.php) —
+// keeps this project self-contained.
+require_once __DIR__ . '/lib/EllenAuth.php';
 
 function ellen_auth(): EllenAuth
 {
