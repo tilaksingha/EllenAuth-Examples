@@ -85,7 +85,7 @@ func showPanel() {
 	fmt.Printf("Status       : %s\n", firstNonDash(str("status"), "active"))
 	fmt.Printf("Expiry       : %s\n", firstNonDash(exp, "lifetime (no expiry)"))
 	fmt.Printf("HWID         : %s\n", hwid)
-	fmt.Println("----------------------------------------------------------------\n")
+	fmt.Print("----------------------------------------------------------------\n")
 }
 
 func firstNonDash(v, fallback string) string {
@@ -191,19 +191,19 @@ func main() {
 		case "4":
 			if err := auth.Check(); err != nil {
 				loggedIn = false
-				fmt.Println("Session invalid:", err, "\n")
+				fmt.Print("Session invalid:", err, "\n")
 			} else {
-				fmt.Println("Session valid (check OK).\n")
+				fmt.Print("Session valid (check OK).\n")
 			}
 		case "5":
 			if loggedIn {
 				showPanel()
 			} else {
-				fmt.Println("(log in first — user info arrives with the login response)\n")
+				fmt.Print("(log in first — user info arrives with the login response)\n")
 			}
 		case "6":
 			if !loggedIn {
-				fmt.Println("(not logged in)\n")
+				fmt.Print("(not logged in)\n")
 				continue
 			}
 			name := prompt("Variable name [settings]: ")
@@ -212,24 +212,24 @@ func main() {
 			}
 			if prompt("Set [2] or Get [1]? ") == "2" {
 				if err := auth.SetVar(name, prompt("Value: ")); err != nil {
-					fmt.Println("setvar failed:", err, "\n")
+					fmt.Print("setvar failed:", err, "\n")
 				} else {
 					fmt.Printf("setvar %s OK\n\n", name)
 				}
 			} else if v, err := auth.GetVar(name); err != nil {
-				fmt.Println("getvar failed:", err, "\n")
+				fmt.Print("getvar failed:", err, "\n")
 			} else {
 				fmt.Printf("%s = %s\n\n", name, v)
 			}
 		case "7":
 			if err := auth.Upgrade(prompt("Username: "), prompt("New license key: ")); err != nil {
-				fmt.Println("Upgrade failed:", err, "\n")
+				fmt.Print("Upgrade failed:", err, "\n")
 			} else {
-				fmt.Println("Upgrade OK (log in again to refresh your panel)\n")
+				fmt.Print("Upgrade OK (log in again to refresh your panel)\n")
 			}
 		case "8":
 			if !loggedIn {
-				fmt.Println("(not logged in)\n")
+				fmt.Print("(not logged in)\n")
 				continue
 			}
 			msg := prompt("Log message: ")
@@ -237,36 +237,36 @@ func main() {
 				msg = "Hello from the Go example"
 			}
 			if err := auth.Log(msg, ""); err != nil {
-				fmt.Println("Log failed:", err, "\n")
+				fmt.Print("Log failed:", err, "\n")
 			} else {
-				fmt.Println("Log OK\n")
+				fmt.Print("Log OK\n")
 			}
 		case "9":
 			if err := auth.Forgot(prompt("Username: "), prompt("Email: ")); err != nil {
-				fmt.Println("Forgot failed:", err, "\n")
+				fmt.Print("Forgot failed:", err, "\n")
 			} else {
-				fmt.Println("Forgot OK (check your inbox)\n")
+				fmt.Print("Forgot OK (check your inbox)\n")
 			}
 		case "10":
 			stats, err := auth.FetchStats()
 			if err != nil {
-				fmt.Println("fetchStats failed:", err, "\n")
+				fmt.Print("fetchStats failed:", err, "\n")
 			} else {
 				fmt.Printf("App info (fetchStats): %+v\n\n", stats)
 			}
 		case "11":
 			if err := auth.Logout(); err != nil {
-				fmt.Println("Logout failed:", err, "\n")
+				fmt.Print("Logout failed:", err, "\n")
 			} else {
 				loggedIn = false
 				lastInfo = nil
-				fmt.Println("Logout OK\n")
+				fmt.Print("Logout OK\n")
 			}
 		case "0":
 			return
 		case "":
 		default:
-			fmt.Println("Unknown choice.\n")
+			fmt.Print("Unknown choice.\n")
 		}
 	}
 }

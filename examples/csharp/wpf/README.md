@@ -8,7 +8,7 @@ per-user variables.
 
 ## Build & run
 
-Requirements: Windows, .NET 8 SDK.
+Requirements: Windows, .NET 9 SDK.
 
 1. Put your credentials in the `CONFIG` block at the top of
    `MainWindow.xaml.cs`: `AppName / OwnerId / Secret / Version` from your
@@ -44,7 +44,7 @@ handlers instead of letting exceptions escape to the UI thread.
 ```text
 csharp/wpf/
 ├── EllenAuthWpf.sln        solution (open me in Visual Studio)
-├── EllenAuthWpf.csproj     net8.0-windows WPF project
+├── EllenAuthWpf.csproj     net9.0-windows WPF project
 ├── App.xaml(.cs)           application entry (template)
 ├── MainWindow.xaml         login window markup
 ├── MainWindow.xaml.cs      CONFIG + auth logic

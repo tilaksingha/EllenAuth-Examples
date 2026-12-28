@@ -7,7 +7,7 @@ the browser**.
 
 ## Build & run
 
-Requirements: .NET 8 SDK.
+Requirements: .NET 9 SDK.
 
 1. Configure via environment variables (recommended):
 
@@ -52,7 +52,7 @@ server reason + machine `code` (`Invalid username or password` /
 
 ```text
 csharp/website/
-├── EllenAuthWebsite.csproj   ASP.NET Core (net8.0)
+├── EllenAuthWebsite.csproj   ASP.NET Core (net9.0)
 ├── Program.cs                /api/login + /api/register endpoints
 ├── EllenAuth.cs              vendored SDK copy (mirror of ../../../sdk/csharp/)
 ├── wwwroot/index.html        sign-in page (login/register + user panel)

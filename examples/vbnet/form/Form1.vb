@@ -3,13 +3,12 @@
 ' ----------------------------------------------------------------------------
 ' A complete, buildable Visual Basic WinForms login app: init -> login /
 ' register / license -> user panel -> session check -> per-user variables ->
-' logout. A Form GUI over a vendored library —
-' here lib/EllenAuthLib.csproj, the C# SDK compiled as a .NET library that
-' VB references like any other assembly).
+' logout. The layout lives in Form1.Designer.vb (open the form in the VS
+' designer to see/edit it); this file holds only the auth logic, over the
+' vendored C# library in lib/ (EllenAuthLib.csproj + EllenAuth.cs).
 '
 ' Open EllenAuthVbForm.sln in Visual Studio 2022 and press F5 (or: dotnet run).
-' On failure the real server reason is shown — auth.response.Message / .Code
-' (VB property access is case-insensitive; the SDK exposes message/code/status).
+' On failure the real server reason is shown — auth.response.message / .code.
 ' ============================================================================
 Imports System.Drawing
 Imports System.Text
@@ -30,80 +29,21 @@ Public Class Form1
     Private ReadOnly hwid As String
     Private loggedIn As Boolean
 
-    Private ReadOnly txtUser As New TextBox()
-    Private ReadOnly txtPass As New TextBox()
-    Private ReadOnly txtKey As New TextBox()
-    Private ReadOnly txtVarName As New TextBox() With {.Text = "settings"}
-    Private ReadOnly txtVarValue As New TextBox()
-    Private ReadOnly lblStatus As New Label()
-    Private ReadOnly lblPanel As New Label()
-
     Public Sub New()
-        Text = "EllenAuth — Login (VB.NET Form example)"
-        ClientSize = New Size(460, 620)
-        FormBorderStyle = FormBorderStyle.FixedSingle
-        MaximizeBox = False
+        InitializeComponent()
 
         hwid = EllenAuth.GetHWID()
+        lblHwid.Text = "HWID (this machine): " & hwid
         auth = New EllenAuth(AppName, OwnerId, Secret, Version, ApiUrl)
 
-        BuildUi()
+        AddHandler btnLogin.Click, AddressOf OnLoginAsync
+        AddHandler btnRegister.Click, AddressOf OnRegisterAsync
+        AddHandler btnLicense.Click, AddressOf OnLicenseAsync
+        AddHandler btnCheck.Click, AddressOf OnCheckAsync
+        AddHandler btnVar.Click, AddressOf OnVarAsync
+        AddHandler btnLogout.Click, AddressOf OnLogoutAsync
+
         InitAsync()
-    End Sub
-
-    ' ------------------------------------------------------------------ UI
-    Private Sub BuildUi()
-        Dim title As New Label With {.Location = New Point(20, 16), .AutoSize = True, .Font = New Font(Font.FontFamily, 14, FontStyle.Bold), .Text = "EllenAuth Login"}
-        Controls.Add(title)
-        AddLabel(20, 52, "HWID (this machine): " & hwid)
-
-        AddLabel(20, 86, "Username")
-        Place(txtUser, 20, 108, 420)
-        AddLabel(20, 140, "Password")
-        txtPass.PasswordChar = "●"c
-        Place(txtPass, 20, 162, 420)
-        AddLabel(20, 194, "License key (register / license-only)")
-        Place(txtKey, 20, 216, 420)
-
-        AddButton(20, 256, 200, "Login", AddressOf OnLoginAsync)
-        AddButton(240, 256, 200, "Register", AddressOf OnRegisterAsync)
-        AddButton(20, 296, 200, "License only", AddressOf OnLicenseAsync)
-        AddButton(240, 296, 200, "Check session", AddressOf OnCheckAsync)
-
-        lblStatus.Location = New Point(20, 344)
-        lblStatus.Size = New Size(420, 44)
-        lblStatus.Text = "Initializing…"
-        Controls.Add(lblStatus)
-
-        lblPanel.Location = New Point(20, 396)
-        lblPanel.Size = New Size(420, 84)
-        lblPanel.BorderStyle = BorderStyle.FixedSingle
-        lblPanel.Text = "Not logged in."
-        Controls.Add(lblPanel)
-
-        AddLabel(20, 496, "Per-user variable (name / value)")
-        Place(txtVarName, 20, 518, 170)
-        Place(txtVarValue, 200, 518, 140)
-        AddButton(350, 516, 90, "Get / Set", AddressOf OnVarAsync)
-
-        AddButton(20, 560, 420, "Logout", AddressOf OnLogoutAsync)
-    End Sub
-
-    Private Sub AddLabel(x As Integer, y As Integer, text As String)
-        Dim l As New Label With {.Location = New Point(x, y), .AutoSize = True, .Text = text}
-        Controls.Add(l)
-    End Sub
-
-    Private Sub Place(t As TextBox, x As Integer, y As Integer, w As Integer)
-        t.Location = New Point(x, y)
-        t.Width = w
-        Controls.Add(t)
-    End Sub
-
-    Private Sub AddButton(x As Integer, y As Integer, w As Integer, text As String, handler As EventHandler)
-        Dim b As New Button With {.Location = New Point(x, y), .Width = w, .Height = 32, .Text = text}
-        AddHandler b.Click, handler
-        Controls.Add(b)
     End Sub
 
     ' -------------------------------------------------------------- logic
@@ -128,7 +68,8 @@ Public Class Form1
 
     ' VB is case-insensitive, and the C# SDK exposes both Init() (async) and
     ' init() (sync) — VB cannot bind that pair by name (BC31429), so the async
-    ' overload is invoked by reflection. (VB-native wrapper libraries work around the same wall.)
+    ' overload is invoked by reflection. (VB-native wrapper libraries work
+    ' around the same wall.)
     Private Function InitSdkAsync() As Threading.Tasks.Task(Of Boolean)
         Dim m = auth.GetType().GetMethod("Init", Type.EmptyTypes)
         Return CType(m.Invoke(auth, Nothing), Threading.Tasks.Task(Of Boolean))

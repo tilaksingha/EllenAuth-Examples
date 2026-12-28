@@ -246,14 +246,16 @@ every major app type as a segregated project, under one roof.
 Replace the placeholder credentials, build, run.
 
 > ✅ = build-verified in our env on **2026-12-28**: C++ solutions build for **x64 and Win32**
-> with MSBuild/VS2022 (DLL host demo runs; CMake works too), all C# solutions (console,
-> Form, WPF, DLL+sample, website, VB.NET form) build clean (`dotnet build`, 0 errors),
-> Java EXE compiles and runs (documented Gson jar), TypeScript project passes `tsc`,
-> Vue passes `vite build` (+ API server smoke), React passes `next build` (all routes),
+> with MSBuild/VS2022 (DLL host demo runs; CMake works too), all .NET solutions (console,
+> Form, WPF, DLL+sample, website, VB.NET form) build clean on **.NET 9** (`dotnet build`,
+> 0 errors — .NET 9 is the newest target Visual Studio 2022 opens), Java EXE compiles and
+> runs (documented Gson jar), TypeScript passes `tsc`, Vue passes `vite build` (+ API
+> server smoke), React passes `next build` (all routes), Go passes `go vet` + `go build`
+> (both projects, website smoke-served), Rust passes `cargo build` + smoke-run,
 > JS/Python/PHP projects are syntax-checked and smoke-run against the live API.
-> Go, Rust, the APK and Unity projects are written against the same SDKs but were
-> **not compiled in that env** (no Go/Rust toolchain, Android SDK, or Unity editor
-> there) — build them with `go build` / `cargo run` / Android Studio / Unity Hub.
+> The APK and Unity projects are written against the same SDKs and audited against
+> their platform requirements, but were **not compiled in that env** (no Android SDK or
+> Unity editor there) — build them with Android Studio / Unity Hub respectively.
 
 | Language | Console | GUI (Form / WPF / Unity) | DLL / Library | APK / Game | Website / Frontend |
 |---|---|---|---|---|---|

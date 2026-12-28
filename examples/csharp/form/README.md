@@ -8,7 +8,7 @@ per-user variables.
 
 ## Build & run
 
-Requirements: Windows, .NET 8 SDK (Desktop workload not required for the
+Requirements: Windows, .NET 9 SDK (Desktop workload not required for the
 SDK template used here; Visual Studio 2022 with the .NET desktop
 development workload is the smoothest path).
 
@@ -37,18 +37,19 @@ failure shows the exact server reason in red:
 `Failed: HWID mismatch (code=hwid_mismatch, HTTP 403)` — read
 `auth.response.message` / `.code` in your own app the same way.
 
-The UI is built in code (`Form1.cs`, no Designer/resx files) so the whole
-example is portable and diff-friendly; swap in a Designer surface freely
-in Visual Studio — the auth logic stays identical.
+The layout lives in **`Form1.Designer.cs`** — open `Form1.cs` in the
+Visual Studio designer to see or rearrange the controls visually; the
+auth logic (event wiring + SDK calls) stays in `Form1.cs`.
 
 ## Project layout
 
 ```text
 csharp/form/
 ├── EllenAuthForm.sln       solution (open me in Visual Studio)
-├── EllenAuthForm.csproj    net8.0-windows WinForms project
+├── EllenAuthForm.csproj    net9.0-windows WinForms project
 ├── Program.cs              entry point (template)
-├── Form1.cs                the login form (CONFIG + UI + auth logic)
+├── Form1.cs                the login form (CONFIG + auth logic + event wiring)
+├── Form1.Designer.cs       visual layout (open in the VS designer)
 ├── EllenAuth.cs            vendored SDK copy (mirror of ../../../sdk/csharp/)
 └── README.md
 ```

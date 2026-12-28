@@ -3,8 +3,9 @@
 // ----------------------------------------------------------------------------
 // A complete, buildable Windows Forms login app: init -> login / register /
 // license -> user panel -> session check -> per-user variables -> logout.
-// UI is built in code (no Designer/resx needed) so the whole example is two
-// files; the SDK is vendored in EllenAuth.cs next to this file.
+// The layout lives in Form1.Designer.cs (open the form in the VS designer to
+// see/edit it); this file holds only the auth logic. The SDK is vendored in
+// EllenAuth.cs next to these files.
 //
 // Open EllenAuthForm.sln in Visual Studio 2022 and press F5 (or: dotnet run).
 // On failure the real server reason is shown — auth.response.message / .code.
@@ -16,7 +17,7 @@ using EllenAuthSDK;
 
 namespace EllenAuthForm
 {
-    public class Form1 : Form
+    public partial class Form1 : Form
     {
         // ---- CONFIG: replace with your app's values from the dashboard ----------
         const string AppName = "MyApp";
@@ -30,85 +31,22 @@ namespace EllenAuthForm
         private readonly string hwid;
         private bool loggedIn;
 
-        private readonly TextBox txtUser = new TextBox();
-        private readonly TextBox txtPass = new TextBox();
-        private readonly TextBox txtKey  = new TextBox();
-        private readonly TextBox txtVarName = new TextBox { Text = "settings" };
-        private readonly TextBox txtVarValue = new TextBox();
-        private readonly Label lblStatus = new Label();
-        private readonly Label lblPanel  = new Label();
-
         public Form1()
         {
-            Text = "EllenAuth — Login (WinForms example)";
-            ClientSize = new Size(460, 620);
-            FormBorderStyle = FormBorderStyle.FixedSingle;
-            MaximizeBox = false;
+            InitializeComponent();
 
             hwid = EllenAuth.GetHWID();
+            lblHwid.Text = "HWID (this machine): " + hwid;
             auth = new EllenAuth(AppName, OwnerId, Secret, Version, ApiUrl);
 
-            BuildUi();
+            btnLogin.Click += BtnLogin_Click;
+            btnRegister.Click += BtnRegister_Click;
+            btnLicense.Click += BtnLicense_Click;
+            btnCheck.Click += BtnCheck_Click;
+            btnVar.Click += BtnVar_Click;
+            btnLogout.Click += BtnLogout_Click;
+
             _ = InitAsync();
-        }
-
-        // ------------------------------------------------------------------ UI
-        private TextBox Txt(int x, int y, int w, string placeholder, bool password = false)
-        {
-            var t = new TextBox { Location = new Point(x, y), Width = w, PlaceholderText = placeholder };
-            if (password) t.PasswordChar = '●';
-            Controls.Add(t);
-            return t;
-        }
-
-        private Button Btn(int x, int y, int w, string text, EventHandler onClick)
-        {
-            var b = new Button { Location = new Point(x, y), Width = w, Height = 32, Text = text };
-            b.Click += onClick;
-            Controls.Add(b);
-            return b;
-        }
-
-        private Label Lbl(int x, int y, string text)
-        {
-            var l = new Label { Location = new Point(x, y), AutoSize = true, Text = text };
-            Controls.Add(l);
-            return l;
-        }
-
-        private void BuildUi()
-        {
-            var title = new Label { Location = new Point(20, 16), AutoSize = true, Font = new Font(Font.FontFamily, 14, FontStyle.Bold), Text = "EllenAuth Login" };
-            Controls.Add(title);
-            Lbl(20, 52, "HWID (this machine): " + hwid);
-
-            Lbl(20, 86, "Username");
-            txtUser.Location = new Point(20, 108); txtUser.Width = 420; Controls.Add(txtUser);
-            Lbl(20, 140, "Password");
-            txtPass.Location = new Point(20, 162); txtPass.Width = 420; txtPass.PasswordChar = '●'; Controls.Add(txtPass);
-            Lbl(20, 194, "License key (register / license-only)");
-            txtKey.Location = new Point(20, 216); txtKey.Width = 420; Controls.Add(txtKey);
-
-            Btn(20, 256, 200, "Login", async (s, e) => await OnLogin());
-            Btn(240, 256, 200, "Register", async (s, e) => await OnRegister());
-            Btn(20, 296, 200, "License only", async (s, e) => await OnLicense());
-            Btn(240, 296, 200, "Check session", async (s, e) => await OnCheck());
-
-            lblStatus.Location = new Point(20, 344); lblStatus.Size = new Size(420, 44);
-            lblStatus.AutoSize = false; lblStatus.Text = "Initializing…";
-            Controls.Add(lblStatus);
-
-            lblPanel.Location = new Point(20, 396); lblPanel.Size = new Size(420, 84);
-            lblPanel.AutoSize = false; lblPanel.BorderStyle = BorderStyle.FixedSingle;
-            lblPanel.Text = "Not logged in.";
-            Controls.Add(lblPanel);
-
-            Lbl(20, 496, "Per-user variable (name / value)");
-            txtVarName.Location = new Point(20, 518); txtVarName.Width = 170; Controls.Add(txtVarName);
-            txtVarValue.Location = new Point(200, 518); txtVarValue.Width = 140; Controls.Add(txtVarValue);
-            Btn(350, 516, 90, "Get / Set", async (s, e) => await OnVar());
-
-            Btn(20, 560, 420, "Logout", async (s, e) => await OnLogout());
         }
 
         // -------------------------------------------------------------- logic
@@ -137,7 +75,14 @@ namespace EllenAuthForm
             catch (Exception e) { Fail(e); }
         }
 
-        private async System.Threading.Tasks.Task OnLogin()
+        private void BtnLogin_Click(object sender, EventArgs e) { _ = OnLoginAsync(); }
+        private void BtnRegister_Click(object sender, EventArgs e) { _ = OnRegisterAsync(); }
+        private void BtnLicense_Click(object sender, EventArgs e) { _ = OnLicenseAsync(); }
+        private void BtnCheck_Click(object sender, EventArgs e) { _ = OnCheckAsync(); }
+        private void BtnVar_Click(object sender, EventArgs e) { _ = OnVarAsync(); }
+        private void BtnLogout_Click(object sender, EventArgs e) { _ = OnLogoutAsync(); }
+
+        private async System.Threading.Tasks.Task OnLoginAsync()
         {
             try
             {
@@ -149,7 +94,7 @@ namespace EllenAuthForm
             catch (Exception e) { Fail(e); }
         }
 
-        private async System.Threading.Tasks.Task OnRegister()
+        private async System.Threading.Tasks.Task OnRegisterAsync()
         {
             try
             {
@@ -161,7 +106,7 @@ namespace EllenAuthForm
             catch (Exception e) { Fail(e); }
         }
 
-        private async System.Threading.Tasks.Task OnLicense()
+        private async System.Threading.Tasks.Task OnLicenseAsync()
         {
             try
             {
@@ -173,7 +118,7 @@ namespace EllenAuthForm
             catch (Exception e) { Fail(e); }
         }
 
-        private async System.Threading.Tasks.Task OnCheck()
+        private async System.Threading.Tasks.Task OnCheckAsync()
         {
             try
             {
@@ -184,7 +129,7 @@ namespace EllenAuthForm
             catch (Exception e) { Fail(e); }
         }
 
-        private async System.Threading.Tasks.Task OnVar()
+        private async System.Threading.Tasks.Task OnVarAsync()
         {
             if (!loggedIn) { SetStatus("Log in first (variables are per-user).", false); return; }
             try
@@ -204,7 +149,7 @@ namespace EllenAuthForm
             catch (Exception e) { Fail(e); }
         }
 
-        private async System.Threading.Tasks.Task OnLogout()
+        private async System.Threading.Tasks.Task OnLogoutAsync()
         {
             try { await auth.logout(); }
             catch { /* already gone server-side */ }

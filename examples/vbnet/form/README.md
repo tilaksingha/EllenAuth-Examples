@@ -9,7 +9,7 @@ variables.
 
 ## Build & run
 
-Requirements: Windows, .NET 8 SDK.
+Requirements: Windows, .NET 9 SDK.
 
 1. Put your credentials in the `CONFIG` block at the top of `Form1.vb`:
    `AppName / OwnerId / Secret / Version` from your dashboard Application.
@@ -54,11 +54,12 @@ failure shows the exact server reason in red:
 ```text
 vbnet/form/
 ├── EllenAuthVbForm.sln       solution (open me in Visual Studio)
-├── EllenAuthVbForm.vbproj    net8.0-windows WinForms (VB)
+├── EllenAuthVbForm.vbproj    net9.0-windows WinForms (VB)
 ├── Program.vb                entry point (template)
-├── Form1.vb                  CONFIG + UI + auth logic (no Designer file)
+├── Form1.vb                  CONFIG + auth logic + event wiring
+├── Form1.Designer.vb         visual layout (open in the VS designer)
 ├── lib/
-│   ├── EllenAuthLib.csproj   vendored C# library project (net8.0)
+│   ├── EllenAuthLib.csproj   vendored C# library project (net9.0)
 │   └── EllenAuth.cs          SDK copy (mirror of ../../../sdk/csharp/)
 └── README.md
 ```

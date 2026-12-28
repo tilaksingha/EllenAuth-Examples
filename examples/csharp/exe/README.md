@@ -1,12 +1,12 @@
 # EllenAuth — C# EXE Example Project
 
-A complete, buildable **.NET 8 console application** showing the full
+A complete, buildable **.NET 9 console application** showing the full
 EllenAuth flow: `init → login / register / license → user panel → session
 check → variables → upgrade → log → forgot password → logout`.
 
 ## Build & run
 
-Requirements: .NET 8 SDK. No NuGet packages needed (BCL only).
+Requirements: .NET 9 SDK. No NuGet packages needed (BCL only).
 
 1. Put your credentials in `Program.cs` (CONFIG block at the top):
    `AppName / OwnerId / Secret / Version` from your dashboard Application.
@@ -45,7 +45,7 @@ also exist if you prefer non-async code.
 
 ```text
 csharp/exe/
-├── EllenAuthExe.csproj     net8.0 console project
+├── EllenAuthExe.csproj     net9.0 console project
 ├── Program.cs              the app (CONFIG block + menu)
 ├── EllenAuth.cs            vendored SDK copy (mirror of ../../../sdk/csharp/)
 └── README.md

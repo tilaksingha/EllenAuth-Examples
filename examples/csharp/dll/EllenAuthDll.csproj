@@ -1,13 +1,16 @@
 <Project Sdk="Microsoft.NET.Sdk">
 
   <PropertyGroup>
-    <TargetFramework>net8.0</TargetFramework>
+    <TargetFramework>net9.0</TargetFramework>
     <ImplicitUsings>disable</ImplicitUsings>
     <Nullable>disable</Nullable>
     <AllowUnsafeBlocks>true</AllowUnsafeBlocks>
     <!-- Produce a native-style name when published self-contained/single-file;
          as a plain class library it is consumed by reference from .NET hosts. -->
     <AssemblyName>EllenAuthDll</AssemblyName>
+    <!-- The sample/ host app is a separate project in the same folder tree;
+         exclude it (and its build outputs) from this library's glob. -->
+    <DefaultItemExcludes>$(DefaultItemExcludes);sample/**</DefaultItemExcludes>
   </PropertyGroup>
 
   <!-- EllenAuth.cs is vendored in this folder (copy of ../../../sdk/csharp/EllenAuth.cs)

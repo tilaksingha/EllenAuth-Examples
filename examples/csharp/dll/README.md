@@ -1,6 +1,6 @@
 # EllenAuth — C# DLL Example Project
 
-A complete, buildable **.NET 8 class-library project** that wraps the SDK
+A complete, buildable **.NET 9 class-library project** that wraps the SDK
 for host apps — in two flavours:
 
 1. **.NET hosts** reference the library and call `EllenAuthWrapper`
@@ -15,7 +15,7 @@ works before integrating it.
 
 ## Build & run
 
-Requirements: .NET 8 SDK.
+Requirements: .NET 9 SDK.
 
 1. Put your credentials in `sample/Program.cs` (CONFIG block).
 2. **Open `EllenAuthDll.sln` in Visual Studio 2022** (library + sample host) — or from a terminal:
@@ -55,7 +55,7 @@ if (!ok) Show($"{EllenAuthWrapper.LastMessage} (code={EllenAuthWrapper.LastCode}
 
 ```text
 csharp/dll/
-├── EllenAuthDll.csproj       class library (net8.0, unsafe allowed)
+├── EllenAuthDll.csproj       class library (net9.0, unsafe allowed)
 ├── EllenAuth.cs              vendored SDK copy (mirror of ../../../sdk/csharp/)
 ├── EllenAuthWrapper.cs       bool wrapper + Ellen_* native exports
 ├── sample/
