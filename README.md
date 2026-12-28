@@ -16,12 +16,24 @@
   <b>Authentication for desktop apps, injected DLLs, Android APKs and websites</b> — license-key login,<br>
   username/password accounts, HWID locking, sessions, variables, chat &amp; more. One production API. Zero friction.<br><br>
   <a href="https://auth.ellencloud.app">🌐 Dashboard</a> ·
+  <a href="https://auth.ellencloud.app/docs">📖 Documentation</a> ·
+  <a href="https://auth.ellencloud.app/blog/license-key-authentication-guide-2027">📝 2027 licensing guide</a> ·
   <a href="#-sdks-in-this-repo">📦 SDKs</a> ·
   <a href="#-examples-matrix">🎯 Examples</a> ·
   <a href="#-console-apps-every-language">🖥️ Console apps</a> ·
   <a href="#-quickstart-60-seconds">🚀 Quickstart</a> ·
   <a href="#-sdk-contract">📜 SDK contract</a>
 </p>
+
+---
+
+## 📖 Documentation & 2027 guides
+
+- **Documentation** — getting started, full API table, code examples, Seller API: [auth.ellencloud.app/docs](https://auth.ellencloud.app/docs)
+- **License Key Authentication Guide for 2027** — one-time keys, HWID locking, subscriptions: [auth.ellencloud.app/blog/license-key-authentication-guide-2027](https://auth.ellencloud.app/blog/license-key-authentication-guide-2027)
+- **KeyAuth Alternative in 2027** — pricing, migration by changing only the domain: [auth.ellencloud.app/blog/keyauth-alternative-2027](https://auth.ellencloud.app/blog/keyauth-alternative-2027)
+- **How to Add HWID Locking in 2027** (C#, Python, C++): [auth.ellencloud.app/blog/add-hwid-lock-to-your-app-2027](https://auth.ellencloud.app/blog/add-hwid-lock-to-your-app-2027)
+- **Protecting .exe, Android & script apps in 2027**: [auth.ellencloud.app/blog/protect-exe-android-script-apps-with-license-keys-2027](https://auth.ellencloud.app/blog/protect-exe-android-script-apps-with-license-keys-2027)
 
 ---
 
