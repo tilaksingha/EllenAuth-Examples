@@ -2,7 +2,7 @@
 ELLEN AUTH — Python DLL/Class Library Example
 Target: WITHIN windows apps: dll (used as library imported by host EXE, C# via pythonnet, or other Python app)
 Expose simple functions for host to call. All failures return False and put the
-real server reason in last_message() / last_code() (KeyAuth-style response).
+real server reason in last_message() / last_code() (response).
 
 Host EXE (C#) via pythonnet:
   dynamic auth = Py.Import("dll_usage");

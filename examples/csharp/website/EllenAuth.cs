@@ -4,7 +4,7 @@
  * Targets: EXE, DLL (Class Library/injected), Web (ASP.NET localhost/website), APK (MAUI/Xamarin)
  * DLL-safe: stateless HTTP, no file DB, no ExecutablePath/GetEntryAssembly, no HttpListener, no Environment.Exit in DLL
  * Requires: .NET 6+ (System.Net.Http + System.Text.Json + System.Security.Principal)
- * Usage (KeyAuth-style):
+ * Usage:
  *   var AuthApp = new EllenAuth("MyApp", "OWNERID", "secret", "1.0");
  *   AuthApp.init();
  *   AuthApp.login(username, password); // on failure throws; AuthApp.response.message has the real server reason

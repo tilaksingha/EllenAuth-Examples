@@ -3,7 +3,7 @@
 // ----------------------------------------------------------------------------
 // A complete, buildable WPF login window: init -> login / register /
 // license -> user panel -> session check -> per-user variables -> logout.
-// Mirrors KeyAuth's WPF example flow. The SDK is vendored in EllenAuth.cs
+// Full login-window flow. The SDK is vendored in EllenAuth.cs
 // next to this file (copy of ../../../sdk/csharp/EllenAuth.cs).
 //
 // Open EllenAuthWpf.sln in Visual Studio 2022 and press F5 (or: dotnet run).

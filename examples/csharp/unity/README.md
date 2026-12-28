@@ -4,7 +4,7 @@ A ready-to-open **Unity project** (2022.3 LTS) showing the full EllenAuth
 flow in a game: credentials on a manager component, a login UI wired to
 Login / Register / License-only, subscription + expiry display, HWID from
 `SystemInfo.deviceUniqueIdentifier`, and gating into your next scene.
-Mirrors KeyAuth's Unity example (`KeyAuthManager` + login scripts + scene).
+Follows the classic Unity login-manager pattern (manager + login UI scripts + scene).
 
 ## Open & run
 

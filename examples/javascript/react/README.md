@@ -1,8 +1,8 @@
 # EllenAuth — React (Next.js) Example Project
 
 A complete, buildable **React + Next.js (App Router) website** with login,
-register and license-only flows — the frontend counterpart of KeyAuth's
-React example. The browser never sees your app secret: the page calls
+register and license-only flows — the React frontend counterpart. The
+browser never sees your app secret: the page calls
 `/api/*` **route handlers** in this same Next app, and those handlers talk
 to EllenAuth server-side with the SDK.
 

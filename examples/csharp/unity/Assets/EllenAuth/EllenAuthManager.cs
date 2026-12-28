@@ -1,7 +1,7 @@
 // ============================================================================
 // EllenAuthManager — Unity MonoBehaviour wrapper around the EllenAuth C# SDK
 // ----------------------------------------------------------------------------
-// The Unity counterpart of KeyAuth's KeyAuthManager: attach this component
+// Unity auth manager: attach this component
 // to a GameObject, point your UI at it (see ExampleLoginUI.cs), and gate
 // your game behind Login/Register/License.
 //

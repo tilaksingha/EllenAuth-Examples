@@ -6,7 +6,7 @@
  * Windows: uses WinHTTP (built-in, no external dependencies).
  * Other platforms: uses libcurl when available.
  *
- * KeyAuth-style result handling (habituated pattern):
+ * Result-object handling:
  *   EllenAuth::EllenAuth AuthApp("MyApp", "OWNERID", "secret", "1.0");
  *   AuthApp.init();
  *   try { AuthApp.login(username, password); }
@@ -42,7 +42,7 @@ public:
 
 class EllenAuth {
 public:
-    // KeyAuth-style result object: always describes the last operation.
+    // Result object: always describes the last operation.
     struct Response {
         bool success = false;
         std::string message; // human-readable reason (server message)
@@ -342,7 +342,7 @@ public:
         failFromServer(r, "Login failed");
     }
 
-    // `register` is a C++ keyword, so the KeyAuth-style name is spelled registerUser/registeruser.
+    // `register` is a C++ keyword, so the name is spelled registerUser/registeruser.
     bool registerUser(const std::string& username, const std::string& password, const std::string& key, const std::string& hwid = "") {
         requireInit();
         std::string hw = hwid.empty() ? GetHWID() : hwid;

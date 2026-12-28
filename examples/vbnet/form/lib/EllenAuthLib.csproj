@@ -9,8 +9,7 @@
   </PropertyGroup>
 
   <!-- EllenAuth.cs (C# SDK) is vendored in this folder so the VB form
-       references a plain .NET library — the same way KeyAuth's VB example
-       ships its KeyAuth.vb library file next to the form.
+       references a plain .NET library — the classic VB pattern: a library file shipped next to the form.
        Refresh from sdk/csharp/EllenAuth.cs whenever the SDK changes. -->
 
 </Project>

@@ -2,7 +2,7 @@
 
 A complete, buildable **Windows console application** showing the full
 EllenAuth flow: `init → login / register / license → user panel → session
-check → app variables`. This is the C++ counterpart of the KeyAuth CPP
+check → app variables`. This is the C++ counterpart of the classic C++
 example (menu-driven console, real server failure reasons), against the
 EllenAuth API.
 
@@ -17,7 +17,7 @@ only — no curl/JSON dependencies to install.
    `APP_NAME / OWNERID / SECRET / VERSION` from your dashboard Application.
 2. Double-click **`EllenAuthCppExeExample.sln`** (or open it in VS 2022),
    select **Release | x64** (or **Release | Win32** for the x86 build — one
-solution carries both platforms, like KeyAuth's separate x86/x64 folders),
+solution carries both platforms, unlike older separate x86/x64 folders),
 press **F5**.
 
 Before writing any code, MSBuild can build it headlessly (this is how the

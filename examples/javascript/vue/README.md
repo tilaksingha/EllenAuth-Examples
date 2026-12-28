@@ -1,8 +1,7 @@
 # EllenAuth — Vue Example Project
 
 A complete, buildable **Vue 3 + Vite single-page app** with login,
-register and license-only flows — the frontend counterpart of KeyAuth's
-Vue example. The browser never sees your app secret: the Vue app calls
+register and license-only flows — the Vue frontend counterpart. The browser never sees your app secret: the Vue app calls
 `/api/*`, Vite proxies to a tiny zero-dependency Node server in `server/`,
 and that server talks to EllenAuth with the SDK (the same pattern as the
 [JavaScript website example](../website)).

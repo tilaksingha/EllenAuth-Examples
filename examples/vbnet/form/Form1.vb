@@ -3,7 +3,7 @@
 ' ----------------------------------------------------------------------------
 ' A complete, buildable Visual Basic WinForms login app: init -> login /
 ' register / license -> user panel -> session check -> per-user variables ->
-' logout. Mirrors KeyAuth's VB example (a Form GUI over a vendored library —
+' logout. A Form GUI over a vendored library —
 ' here lib/EllenAuthLib.csproj, the C# SDK compiled as a .NET library that
 ' VB references like any other assembly).
 '
@@ -128,8 +128,7 @@ Public Class Form1
 
     ' VB is case-insensitive, and the C# SDK exposes both Init() (async) and
     ' init() (sync) — VB cannot bind that pair by name (BC31429), so the async
-    ' overload is invoked by reflection. (KeyAuth hit the same wall, which is
-    ' why their VB example ships a VB-native library file.)
+    ' overload is invoked by reflection. (VB-native wrapper libraries work around the same wall.)
     Private Function InitSdkAsync() As Threading.Tasks.Task(Of Boolean)
         Dim m = auth.GetType().GetMethod("Init", Type.EmptyTypes)
         Return CType(m.Invoke(auth, Nothing), Threading.Tasks.Task(Of Boolean))

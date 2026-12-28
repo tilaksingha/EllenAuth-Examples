@@ -4,8 +4,10 @@
 
 <p align="center">
   <a href="LICENSE"><img src="https://img.shields.io/badge/License-MIT-yellow.svg" alt="License: MIT"></a>
-  <a href="#-examples-matrix"><img src="https://img.shields.io/badge/Languages-8-blue.svg" alt="8 languages"></a>
-  <a href="#-sdk-contract"><img src="https://img.shields.io/badge/SDK-1%20file%20per%20language-success.svg" alt="Single-file SDKs"></a>
+  <a href="#-examples-matrix"><img src="https://img.shields.io/badge/Projects-24%20segregated-success.svg" alt="24 segregated projects"></a>
+  <a href="#-console-apps-every-language"><img src="https://img.shields.io/badge/Console%20apps-10%20languages-blue.svg" alt="Console apps in 10 languages"></a>
+  <a href="#-sdk-contract"><img src="https://img.shields.io/badge/SDK-1%20file%20per%20language-informational.svg" alt="Single-file SDKs"></a>
+  <a href="#-independent--self-made"><img src="https://img.shields.io/badge/Independent-self--made-lightgrey.svg" alt="Independent and self-made"></a>
   <a href="https://auth.ellencloud.app"><img src="https://img.shields.io/website?url=https%3A%2F%2Fauth.ellencloud.app&label=Production%20API&up_message=online&down_message=offline&up_color=2ea043&down_color=ef2b2b" alt="Production API status"></a>
   <a href="https://github.com/tilaksingha/EllenAuth-Examples/stargazers"><img src="https://img.shields.io/github/stars/tilaksingha/EllenAuth-Examples?style=social" alt="Star this repo"></a>
 </p>
@@ -32,10 +34,33 @@
 | 🔑 **License + account auth** | Key-only license login, full username/password register & login, HWID binding with cooldowns, bans, expiry, blacklists. |
 | 💬 **Real failure reasons** | No bland “failed”. Every call surfaces the exact server reason — `Invalid username or password`, `HWID mismatch`, `License already used` — plus a stable machine `code`. |
 | ⚡ **Zero/minimal dependencies** | C++ rides built-in WinHTTP on Windows (drop-in header, no curl/JSON). JS is dependency-free. Go is stdlib-only. |
-| 🔒 **Self-made & self-hosted** | Fully independent production stack (API + dashboard) at [auth.ellencloud.app](https://auth.ellencloud.app). |
-| 🗂️ **One repo for everything** | SDKs + segregated per-language/type projects (console, DLL, APK, website) in a **single clone** — no hunting across a dozen per-language repos (KeyAuth-style), one place to star, file issues, and keep in sync. |
+| 🛡️ **Independent & self-made** | Our own API, dashboard, SDKs and database at [auth.ellencloud.app](https://auth.ellencloud.app) — no third-party auth provider underneath. Your apps talk to **EllenCloud**, full stop. |
+| 🗂️ **One repo for everything** | SDKs + segregated per-language/type projects (console, DLL, APK, website) in a **single clone** — no hunting across a dozen per-language repos, one place to star, file issues, and keep in sync. |
 
 <img src="assets/wave.svg" width="100%" alt="">
+
+---
+
+## 🛡️ Independent & self-made
+
+EllenAuth is **our own work, end to end** — the API, the dashboard, every
+SDK in [`sdk/`](sdk), and every example in [`examples/`](examples) were
+built in-house for EllenCloud. There is no rented auth middleman between
+your app and your users:
+
+<p align="center">
+  <img src="assets/architecture.svg" alt="EllenAuth architecture: your app → one-file SDK → EllenCloud API → dashboard and data" width="100%">
+</p>
+
+- 🌐 **Own production API** — [auth.ellencloud.app](https://auth.ellencloud.app), operated by us
+- 🎛️ **Own dashboard** — applications, licenses, users, HWID resets, logs, variables, all in one EllenCloud panel
+- 📦 **Own SDKs** — one self-contained file per language in [`sdk/`](sdk), vendored into every example project
+- 🗄️ **Own data** — your keys, subscriptions and users live in your EllenCloud account, not in someone else's auth database
+- 🧩 **No lock-in layers** — any HTTPS+JSON client can talk to the API directly; see the [SDK contract](#-sdk-contract)
+
+The only names you need here are **EllenAuth** (the SDKs and examples) and
+**EllenCloud** (the hosted API + dashboard). Everything else is your stack
+and your choice of language/platform.
 
 ---
 
@@ -48,6 +73,22 @@
 3. ✏️ **Paste your credentials** into the example config (search for `paste_secret_here`).
 4. ▶️ **Call `init()` first**, then `login` / `register` / `license` — and when something fails,
    read `response.message` — that’s the exact reason, ready to show your users.
+
+```text
+$ dotnet run            # or: node cli.js · python main.py · cargo run · php cli.php …
+Init OK: Application initialized
+Login [1], Register [2], License only [3]? 1
+Username: kaneki
+Password: ••••••••
+Login OK: Login successful
+Access granted — run your protected code here.
+
+--- User panel (from the login response) -------------------------------
+Username     : kaneki
+Subscription : premium · expiry: 2027-01-28 (30 day(s) left)
+Level        : 7 · Status: active · HWID bound: yes
+-------------------------------------------------------------------------
+```
 
 <details>
 <summary><b>▸ &nbsp;👀 Show me a snippet for my language</b></summary>
@@ -201,7 +242,7 @@ Every project covers the same flow — **init → login / register (with license
 user panel → session check → variables / upgrade / log** (as far as that language's SDK reaches) —
 with the exact failure reason shown. Each folder is **segregated and self-contained** (vendored SDK
 copy + its own build files + its own README): download one folder, build it, run it — the
-EllenAuth equivalent of KeyAuth's per-language example repos, under one roof.
+every major app type as a segregated project, under one roof.
 Replace the placeholder credentials, build, run.
 
 > ✅ = build-verified in our env on **2026-12-28**: C++ solutions build for **x64 and Win32**
@@ -232,29 +273,31 @@ Replace the placeholder credentials, build, run.
 > (API 26+), or build the debug APK at `app/build/outputs/apk/debug/app-debug.apk` after a build.
 > HWID is the device `ANDROID_ID`, passed via the SDK’s hwid overloads.
 
-### 🧭 KeyAuth example repos → EllenAuth equivalents
+### 🧭 App-type coverage — every type, one repo
 
-KeyAuth ships one repo per example (their org profile lists them all under
-“Client SDKs”); the same app types live here as segregated folders:
+Whatever you're shipping, the matching segregated project is here:
 
-| KeyAuth repo | EllenAuth equivalent |
+| App type | EllenAuth project |
 |---|---|
-| `KeyAuth-CPP-Example` (`x64/` + `x86/`) | [`cpp/exe`](examples/cpp/exe) + [`cpp/dll`](examples/cpp/dll) — one `.sln` each, **x64 and Win32** platforms in the same solution |
-| `KeyAuth-CSHARP-Example` (`Console/` + `Form/`) | [`csharp/exe`](examples/csharp/exe) (console) + [`csharp/form`](examples/csharp/form) (WinForms) |
-| `KeyAuth-WPF-Example` | [`csharp/wpf`](examples/csharp/wpf) |
-| `KeyAuth-VB-Example` | [`vbnet/form`](examples/vbnet/form) |
-| `KeyAuth-Python-Example` | [`python/exe`](examples/python/exe) + [`python/dll`](examples/python/dll) + [`python/website`](examples/python/website) |
-| `KeyAuth-JavaScript-Example` (`javascript/` + `typescript/`) | [`javascript/node`](examples/javascript/node) + [`javascript/typescript`](examples/javascript/typescript) (+ [`website`](examples/javascript/website)) |
-| `KeyAuth-React-Example` (Next.js) | [`javascript/react`](examples/javascript/react) (Next.js App Router) |
-| `KeyAuth-Vue-Example` (Vite + Vue) | [`javascript/vue`](examples/javascript/vue) (Vite + Vue 3) |
-| `KeyAuth-Unity-Example` | [`csharp/unity`](examples/csharp/unity) (Unity project + manager/UI scripts) |
-| `KeyAuth-PHP-Example` | [`php/website`](examples/php/website) + [`php/cli`](examples/php/cli) |
-| `KeyAuth-Go-Example` | [`go/exe`](examples/go/exe) + [`go/website`](examples/go/website) |
-| `KeyAuth-Rust-Example` / `keyauth-rust-lib` | [`rust/exe`](examples/rust/exe) (app + vendored `ellenauth` crate) |
-| `KeyAuth-JAVA-API` (archive org) | [`java/exe`](examples/java/exe) + [`java/apk`](examples/java/apk) |
-| `Protected-Examples` (C++ DLL) · `keyauth-cpp-library-*` | [`cpp/dll`](examples/cpp/dll) (C-ABI library + host) |
-| `KeyAuth-Discord-Bot` · `KeyAuth-Telegram-Bot` · `KeyAuth-SellerAPI-*` · `KeyAuth-Custom-Customer-Panel` | Bot/seller-management APIs, not app-auth SDKs — out of scope for this repo (no equivalent needed) |
-| Lua / Ruby / Perl examples (third-party) | No EllenAuth SDKs for those languages — not mirrored |
+| C++ console (x86 + x64) | [`cpp/exe`](examples/cpp/exe) — one `.sln`, **Win32 and x64** platforms |
+| C++ DLL / library + host | [`cpp/dll`](examples/cpp/dll) — C-ABI `EllenAuthDll` + `LoadLibrary` host demo |
+| C# console | [`csharp/exe`](examples/csharp/exe) |
+| C# WinForms GUI | [`csharp/form`](examples/csharp/form) |
+| C# WPF GUI | [`csharp/wpf`](examples/csharp/wpf) |
+| VB.NET WinForms GUI | [`vbnet/form`](examples/vbnet/form) |
+| C# class library / DLL | [`csharp/dll`](examples/csharp/dll) — wrapper + native exports + sample host |
+| Unity game | [`csharp/unity`](examples/csharp/unity) — Unity project, manager + login UI scripts |
+| Python console / library / website | [`python/exe`](examples/python/exe) · [`python/dll`](examples/python/dll) · [`python/website`](examples/python/website) |
+| JavaScript console / website | [`javascript/node`](examples/javascript/node) · [`javascript/website`](examples/javascript/website) |
+| TypeScript console | [`javascript/typescript`](examples/javascript/typescript) — typed SDK declarations |
+| React (Next.js) | [`javascript/react`](examples/javascript/react) — App Router + API routes |
+| Vue (Vite) | [`javascript/vue`](examples/javascript/vue) — Vue 3 SPA + proxy server |
+| Go console / website backend | [`go/exe`](examples/go/exe) · [`go/website`](examples/go/website) |
+| PHP CLI / website | [`php/cli`](examples/php/cli) · [`php/website`](examples/php/website) |
+| Java desktop console | [`java/exe`](examples/java/exe) — Gradle layout |
+| Java Android APK | [`java/apk`](examples/java/apk) — full Gradle Android app |
+| Rust console (+ library crate) | [`rust/exe`](examples/rust/exe) — app + vendored `ellenauth` crate |
+| ASP.NET website | [`csharp/website`](examples/csharp/website) |
 
 <img src="assets/wave.svg" width="100%" alt="">
 
@@ -313,7 +356,7 @@ EllenAuth-Examples/
 ├── examples/                   🎯 segregated full projects per language × target —
 │   │                           each folder builds standalone (vendored SDK
 │   │                           copy + own build files + own README), like
-│   │                           KeyAuth's per-language example repos:
+│   │                           per-language example repos:
 │   ├── cpp/{exe,dll}/        ready .sln/.vcxproj x64+Win32 (VS2022 → F5) + CMakeLists;
 │   │                         dll = EllenAuthDll + host demo in one solution
 │   ├── csharp/{exe,form,wpf,dll,website,unity}/  .sln per project (dotnet);
@@ -327,7 +370,7 @@ EllenAuth-Examples/
 │   ├── php/{cli,website}/    CLI menu app + framework-free website
 │   ├── java/{exe,apk}/       Gradle-layout console · full Gradle Android app
 │   └── rust/exe/             Cargo app + vendored ellenauth crate (path dep)
-└── assets/                     🎨 hero + wave (this README)
+└── assets/                     🎨 hero + architecture + wave (this README)
 ```
 
 ---
@@ -356,7 +399,7 @@ EllenAuth-Examples/
 
 Issues and PRs welcome! Keep the contract sacred: **one file per language, same constructor,
 same endpoints, same `response` semantics** — if you touch one SDK, mirror the change in the others.
-Example projects vendor a copy of their SDK (so each folder builds standalone, KeyAuth-repo style):
+Example projects vendor a copy of their SDK (so each folder builds standalone):
 after changing anything under `sdk/`, copy the updated SDK file over each project's vendored copy
 (they must stay identical to `sdk/`).
 Examples must build as-is (with placeholder credentials) and show the real failure reason.

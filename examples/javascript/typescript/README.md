@@ -1,8 +1,7 @@
 # EllenAuth — TypeScript Example Project
 
 A complete, buildable **TypeScript console application** — the typed
-counterpart of the [JavaScript Node example](../node), mirroring
-KeyAuth's JavaScript/TypeScript example pair. The vendored JavaScript SDK
+counterpart of the [JavaScript Node example](../node), the typed JavaScript/TypeScript pair. The vendored JavaScript SDK
 ships with hand-written declarations (`src/EllenAuth.d.ts`) so the menu
 app in `src/main.ts` is fully typed end to end.
 

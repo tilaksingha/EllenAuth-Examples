@@ -1,7 +1,7 @@
 # EllenAuth — C# WPF Example Project
 
 A complete, buildable **WPF desktop app** — the GUI counterpart of the
-[C# console example](../exe), mirroring KeyAuth's WPF example flow:
+[C# console example](../exe), the WPF counterpart:
 login window with username/password/license fields, login/register/
 license-only buttons, a user panel (username, subscription, expiry), and
 per-user variables.

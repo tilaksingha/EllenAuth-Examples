@@ -2,8 +2,7 @@
 // EllenAuth — C++ EXE example (full console project)
 // ----------------------------------------------------------------------------
 // A complete, buildable console app: init -> login / register / license ->
-// user panel -> session check -> app variables. Mirrors the flow of the
-// KeyAuth C++ example, against the EllenAuth API + the vendored SDK header
+// user panel -> session check -> app variables. A complete menu flow against the EllenAuth API + the vendored SDK header
 // in ../include (a copy of ../../../sdk/cpp/EllenAuth.hpp — edit credentials
 // in the CONFIG block below, then build with CMake or Visual Studio).
 //

@@ -2,7 +2,7 @@
 
 A complete, buildable **Visual Basic WinForms desktop app** — the VB
 counterpart of the [C# Form example](../../csharp/form), mirroring
-KeyAuth's VB example (a Form GUI over a vendored library file): login
+the classic VB Form pattern (a Form GUI over a vendored library file): login
 window with username/password/license fields, login/register/license-only
 buttons, a user panel (username, subscription, expiry), and per-user
 variables.
@@ -24,8 +24,7 @@ dotnet run
 VB cannot reference the single-file C# SDK directly, so this project
 vendors it as a tiny **C# class library** (`lib/EllenAuthLib.csproj` +
 `EllenAuth.cs`, a copy of `sdk/csharp/EllenAuth.cs`) that the VB form
-references like any .NET assembly — the same trick KeyAuth's VB example
-uses with its VB-native `KeyAuth.vb` file.
+references like any .NET assembly — the same trick VB examples have always used for C# libraries.
 
 One VB-specific wrinkle, handled in `Form1.vb`: VB is case-insensitive,
 and the C# SDK exposes case-only pairs (`Init`/`init`, `Login`/`login`, …),

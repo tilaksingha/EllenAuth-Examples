@@ -1,0 +1,78 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="300" viewBox="0 0 1200 300" role="img" aria-label="EllenAuth architecture: your app, one-file SDK, EllenCloud API, dashboard and database">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#170309"/>
+      <stop offset="55%" stop-color="#0d0207"/>
+      <stop offset="100%" stop-color="#160a24"/>
+    </linearGradient>
+    <linearGradient id="boxGrad" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#2a0a12"/>
+      <stop offset="100%" stop-color="#1b0f2e"/>
+    </linearGradient>
+    <linearGradient id="arrowGrad" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#ef2b2b"/>
+      <stop offset="100%" stop-color="#fb7185"/>
+    </linearGradient>
+    <marker id="arrowHead" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#fb7185"/>
+    </marker>
+  </defs>
+
+  <rect width="1200" height="300" fill="url(#bg)"/>
+
+  <!-- faint drifting glows -->
+  <circle cx="150" cy="60" r="110" fill="#ef2b2b" opacity="0.10">
+    <animate attributeName="cx" values="150;210;150" dur="12s" repeatCount="indefinite"/>
+  </circle>
+  <circle cx="1050" cy="240" r="120" fill="#7c3aed" opacity="0.10">
+    <animate attributeName="cx" values="1050;990;1050" dur="14s" repeatCount="indefinite"/>
+  </circle>
+
+  <!-- connectors -->
+  <g stroke="url(#arrowGrad)" stroke-width="3" fill="none" marker-end="url(#arrowHead)">
+    <line x1="285" y1="150" x2="375" y2="150">
+      <animate attributeName="opacity" values="0.55;1;0.55" dur="2.4s" repeatCount="indefinite"/>
+    </line>
+    <line x1="575" y1="150" x2="665" y2="150">
+      <animate attributeName="opacity" values="1;0.55;1" dur="2.4s" repeatCount="indefinite"/>
+    </line>
+    <line x1="865" y1="150" x2="955" y2="150">
+      <animate attributeName="opacity" values="0.55;1;0.55" dur="2.4s" repeatCount="indefinite"/>
+    </line>
+  </g>
+
+  <!-- Your App -->
+  <g>
+    <rect x="45" y="95" width="240" height="110" rx="16" fill="url(#boxGrad)" stroke="#ef2b2b" stroke-width="1.5"/>
+    <text x="165" y="132" text-anchor="middle" font-family="Arial,Helvetica,sans-serif" font-size="19" font-weight="800" fill="#ffffff">Your App</text>
+    <text x="165" y="160" text-anchor="middle" font-family="Arial,Helvetica,sans-serif" font-size="13" fill="#d4d4d8">EXE · DLL · APK · Web · Game</text>
+    <text x="165" y="182" text-anchor="middle" font-family="Arial,Helvetica,sans-serif" font-size="12" fill="#8a8a93">C++ · C# · Python · JS · Go …</text>
+  </g>
+
+  <!-- SDK -->
+  <g>
+    <rect x="385" y="95" width="190" height="110" rx="16" fill="url(#boxGrad)" stroke="#fb7185" stroke-width="1.5"/>
+    <text x="480" y="132" text-anchor="middle" font-family="Arial,Helvetica,sans-serif" font-size="19" font-weight="800" fill="#ffffff">EllenAuth SDK</text>
+    <text x="480" y="160" text-anchor="middle" font-family="Arial,Helvetica,sans-serif" font-size="13" fill="#d4d4d8">one file per language</text>
+    <text x="480" y="182" text-anchor="middle" font-family="Arial,Helvetica,sans-serif" font-size="12" fill="#8a8a93">init · login · register · check</text>
+  </g>
+
+  <!-- EllenCloud API -->
+  <g>
+    <rect x="675" y="95" width="190" height="110" rx="16" fill="url(#boxGrad)" stroke="#ef2b2b" stroke-width="2"/>
+    <text x="770" y="132" text-anchor="middle" font-family="Arial,Helvetica,sans-serif" font-size="19" font-weight="800" fill="#ffffff">EllenCloud API</text>
+    <text x="770" y="160" text-anchor="middle" font-family="Arial,Helvetica,sans-serif" font-size="13" fill="#d4d4d8">auth.ellencloud.app</text>
+    <text x="770" y="182" text-anchor="middle" font-family="Arial,Helvetica,sans-serif" font-size="12" fill="#8a8a93">keys · HWID · sessions · vars</text>
+  </g>
+
+  <!-- Dashboard + Data -->
+  <g>
+    <rect x="965" y="95" width="190" height="110" rx="16" fill="url(#boxGrad)" stroke="#a78bfa" stroke-width="1.5"/>
+    <text x="1060" y="132" text-anchor="middle" font-family="Arial,Helvetica,sans-serif" font-size="19" font-weight="800" fill="#ffffff">Dashboard + Data</text>
+    <text x="1060" y="160" text-anchor="middle" font-family="Arial,Helvetica,sans-serif" font-size="13" fill="#d4d4d8">your licenses &amp; users</text>
+    <text x="1060" y="182" text-anchor="middle" font-family="Arial,Helvetica,sans-serif" font-size="12" fill="#8a8a93">apps · keys · panels · logs</text>
+  </g>
+
+  <text x="600" y="58" text-anchor="middle" font-family="Arial,Helvetica,sans-serif" font-size="15" font-weight="700" letter-spacing="3" fill="#fb7185">ONE PRODUCTION API — YOURS, END TO END</text>
+  <text x="600" y="262" text-anchor="middle" font-family="Arial,Helvetica,sans-serif" font-size="13" fill="#8a8a93">No rented auth middleman. Your app talks to EllenCloud — and nowhere else.</text>
+</svg>

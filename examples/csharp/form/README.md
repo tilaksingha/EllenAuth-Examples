@@ -1,7 +1,7 @@
 # EllenAuth — C# Form (WinForms GUI) Example Project
 
 A complete, buildable **Windows Forms desktop app** — the GUI counterpart
-of the [C# console example](../exe), mirroring KeyAuth's C# *Form* example:
+of the [C# console example](../exe):
 login window with username/password/license fields, login/register/
 license-only buttons, a user panel (username, subscription, expiry), and
 per-user variables.

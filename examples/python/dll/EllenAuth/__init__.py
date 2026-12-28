@@ -14,7 +14,7 @@ from typing import Optional
 class EllenAuthError(Exception): pass
 
 class _UserData:
-    # KeyAuth-style user_data object populated after login/register/license.
+    # user_data object populated after login/register/license.
     def __init__(self):
         self.username = ""
         self.subscription = "default"

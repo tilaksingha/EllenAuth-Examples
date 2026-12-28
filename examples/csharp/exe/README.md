@@ -38,7 +38,7 @@ machine/user) and is passed explicitly to every auth call.
 Every failure prints the exact server reason:
 `Action failed: HWID mismatch (code=hwid_mismatch, HTTP 403)` — read
 `auth.response.message` / `.code` in your own app the same way. The
-synchronous KeyAuth-style wrappers (`auth.init()`, `auth.login(u,p)` …)
+synchronous wrappers (`auth.init()`, `auth.login(u,p)` …)
 also exist if you prefer non-async code.
 
 ## Project layout
